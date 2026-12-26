@@ -28,28 +28,28 @@ Use the mouse: the keyboard is disabled, as in the original. Press **C** before 
 ## Calculations
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/arithmetic.png" alt="Brackets and arithmetic"><br><b>Brackets and arithmetic</b><br><kbd>(</kbd> <kbd>2</kbd> <kbd>+</kbd> <kbd>3</kbd> <kbd>)</kbd> <kbd>*</kbd> <kbd>4</kbd> <kbd>=</kbd> gives 20</td>
-<td width="50%" valign="top"><img src="docs/trigonometry.png" alt="Trigonometry in degrees"><br><b>Trigonometry in degrees</b><br><kbd>3</kbd> <kbd>0</kbd> <kbd>sin</kbd> gives 0.5</td>
+<td width="50%" valign="top"><img src="docs/arithmetic.png" alt="Brackets and arithmetic"></td>
+<td width="50%" valign="top"><img src="docs/trigonometry.png" alt="Trigonometry in degrees"></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/radians.png" alt="Trigonometry in radians"><br><b>Trigonometry in radians</b><br>Select Rad, then <kbd>π</kbd> <kbd>/</kbd> <kbd>2</kbd> <kbd>=</kbd> <kbd>sin</kbd> gives 1</td>
-<td width="50%" valign="top"><img src="docs/inverse-trig.png" alt="Inverse trigonometry"><br><b>Inverse trigonometry</b><br><kbd>.</kbd> <kbd>5</kbd> <kbd>sin⁻¹</kbd> gives 30</td>
+<td width="50%" valign="top"><img src="docs/radians.png" alt="Trigonometry in radians"></td>
+<td width="50%" valign="top"><img src="docs/inverse-trig.png" alt="Inverse trigonometry"></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/hyperbolic.png" alt="Hyperbolic functions"><br><b>Hyperbolic functions</b><br><kbd>1</kbd> <kbd>sinh</kbd>. Also cosh, tanh and their inverses</td>
-<td width="50%" valign="top"><img src="docs/logarithms.png" alt="Logarithms"><br><b>Logarithms</b><br><kbd>1</kbd> <kbd>0</kbd> <kbd>0</kbd> <kbd>0</kbd> <kbd>log</kbd> gives 3. Also ln, log₂x, log<sub>y</sub>x</td>
+<td width="50%" valign="top"><img src="docs/hyperbolic.png" alt="Hyperbolic functions"></td>
+<td width="50%" valign="top"><img src="docs/logarithms.png" alt="Logarithms"></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/powers.png" alt="Powers"><br><b>Powers</b><br><kbd>2</kbd> <kbd>xʸ</kbd> <kbd>1</kbd> <kbd>0</kbd> <kbd>=</kbd> gives 1024. Also x², x³, eˣ, 10ˣ</td>
-<td width="50%" valign="top"><img src="docs/roots.png" alt="Roots"><br><b>Roots</b><br><kbd>1</kbd> <kbd>4</kbd> <kbd>4</kbd> <kbd>√</kbd> gives 12. Also cube root and y-th root</td>
+<td width="50%" valign="top"><img src="docs/powers.png" alt="Powers"></td>
+<td width="50%" valign="top"><img src="docs/roots.png" alt="Roots"></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/factorial.png" alt="Factorial"><br><b>Factorial</b><br><kbd>5</kbd> <kbd>n!</kbd> gives 120</td>
-<td width="50%" valign="top"><img src="docs/modulus.png" alt="Modulus"><br><b>Modulus</b><br><kbd>1</kbd> <kbd>7</kbd> <kbd>mod</kbd> <kbd>5</kbd> <kbd>=</kbd> gives 2</td>
+<td width="50%" valign="top"><img src="docs/factorial.png" alt="Factorial"></td>
+<td width="50%" valign="top"><img src="docs/modulus.png" alt="Modulus"></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/exponent.png" alt="Scientific notation"><br><b>Scientific notation</b><br><kbd>2</kbd> <kbd>Exp</kbd> <kbd>3</kbd> <kbd>=</kbd> gives 2000</td>
-<td width="50%" valign="top"><img src="docs/memory.png" alt="Memory"><br><b>Memory</b><br><kbd>2</kbd> <kbd>5</kbd> <kbd>MS</kbd> stores 25 and shows <b>M</b>. <kbd>MR</kbd> recalls, <kbd>M+</kbd> adds, <kbd>M-</kbd> subtracts, <kbd>MC</kbd> clears</td>
+<td width="50%" valign="top"><img src="docs/exponent.png" alt="Scientific notation"></td>
+<td width="50%" valign="top"><img src="docs/memory.png" alt="Memory"></td>
 </tr>
 </table>
 
@@ -68,8 +68,8 @@ bring it back with your calculation still there. **X** closes the app.
 <td width="50%" valign="top"><img src="docs/always-on-top.png" alt="Always on top"><br><b>Always on top</b><br>The switch at the top of Help. Off by default; keeps the calculator above other windows</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/help-do.png" alt="Do's"><br><b>Do's</b><br>Scroll with the mouse wheel or the scroll bar</td>
-<td width="50%" valign="top"><img src="docs/help-limits.png" alt="Don'ts and limitations"><br><b>Don'ts and limitations</b><br>Precision limits and keyboard note</td>
+<td width="50%" valign="top"><img src="docs/help-do.png" alt="Do's"></td>
+<td width="50%" valign="top"><img src="docs/help-limits.png" alt="Don'ts and limitations"></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/help-end.png" alt="End of help"><br><b>End of help</b><br>Supported range and credits</td>
@@ -95,7 +95,7 @@ The program appears in `bin\`.
 
 ## Accuracy
 Results were compared with a public copy of the original page's script: 3,879 recorded key sequences
-and 142 edge cases give the same displays. The live TCS page may differ from that copy.
+and 142 edge cases give the same displays.
 
 ## Credits
 Original calculator by **TCS iON**. App icon by **Icon Place (Flaticon)**. Maths routines by the
