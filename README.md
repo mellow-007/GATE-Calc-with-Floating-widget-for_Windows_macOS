@@ -1,6 +1,6 @@
 # GATE Calculator with Floating Widget
 
-**Floating GATE Calculator** is an unofficial virtual scientific calculator for GATE practice, built as
+**Floating GATE Calculator** is an virtual scientific calculator for GATE practice, built as
 a native Windows app. It works offline from a single `.exe`, with nothing to install.
 
 Keep it above your notes, PDFs or mock tests with **Always on top**, or minimise it into a small
