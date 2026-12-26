@@ -44,6 +44,7 @@ The app remembers its position and the Always on top choice in `%APPDATA%\GATECa
 To remove it, delete `GATE-Calculator.exe` and that folder. Full-screen exam or game windows can still cover it.
 
 ## Build it yourself
+You can verify source code and build exe file yourself under 10 mins.
 With Python 3.9 or newer:
 
     pip install ziglang
