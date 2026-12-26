@@ -12,8 +12,6 @@ build the habit of using an on-screen calculator.
 
 ### [⬇ Download GATE-Calculator.exe](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe)
 
-> **Unofficial.** Not made or endorsed by the GATE organisers or TCS. See [CREDITS.md](CREDITS.md).
-
 <p align="center"><img src="docs/calculator.png" alt="GATE Calculator" width="600"></p>
 
 ## Run it
@@ -26,34 +24,7 @@ For 64-bit Windows 10 or 11. The app is not code-signed, so SmartScreen may warn
 Use the mouse: the keyboard is disabled, as in the original. Press **C** before a new calculation.
 
 ## Calculations
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/arithmetic.png" alt="Brackets and arithmetic"></td>
-<td width="50%" valign="top"><img src="docs/trigonometry.png" alt="Trigonometry in degrees"></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/radians.png" alt="Trigonometry in radians"></td>
-<td width="50%" valign="top"><img src="docs/inverse-trig.png" alt="Inverse trigonometry"></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/hyperbolic.png" alt="Hyperbolic functions"></td>
-<td width="50%" valign="top"><img src="docs/logarithms.png" alt="Logarithms"></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/powers.png" alt="Powers"></td>
-<td width="50%" valign="top"><img src="docs/roots.png" alt="Roots"></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/factorial.png" alt="Factorial"></td>
-<td width="50%" valign="top"><img src="docs/modulus.png" alt="Modulus"></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/exponent.png" alt="Scientific notation"></td>
-<td width="50%" valign="top"><img src="docs/memory.png" alt="Memory"></td>
-</tr>
-</table>
-
-Other keys: <kbd>⟵</kbd> deletes a digit, <kbd>C</kbd> clears, <kbd>+/-</kbd> changes sign, <kbd>1/x</kbd>, <kbd>|x|</kbd>, <kbd>%</kbd>, <kbd>e</kbd>.
+<img src="docs/arithmetic.png" alt="Brackets and arithmetic" width="500">
 
 ## Floating widget
 Press minimise and the calculator shrinks to a small bar you can drag anywhere. Press maximise to
@@ -66,13 +37,6 @@ bring it back with your calculation still there. **X** closes the app.
 <tr>
 <td width="50%" valign="top"><img src="docs/help.png" alt="Help"><br><b>Help</b><br>Press Help for the instructions, Back to return</td>
 <td width="50%" valign="top"><img src="docs/always-on-top.png" alt="Always on top"><br><b>Always on top</b><br>The switch at the top of Help. Off by default; keeps the calculator above other windows</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/help-do.png" alt="Do's"></td>
-<td width="50%" valign="top"><img src="docs/help-limits.png" alt="Don'ts and limitations"></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/help-end.png" alt="End of help"><br><b>End of help</b><br>Supported range and credits</td>
 </tr>
 </table>
 
