@@ -43,7 +43,7 @@ bring it back with your calculation still there. **X** closes the app.
 The app remembers its position and the Always on top choice in `%APPDATA%\GATECalculator`.
 To remove it, delete `GATE-Calculator.exe` and that folder. Full-screen exam or game windows can still cover it.
 
-##Security
+## Security
 [![VirusTotal](https://img.shields.io/badge/VirusTotal-View%20report-394EFF?logo=virustotal)](https://www.virustotal.com/gui/file/2287ab0457240e1955f071ecd8ad8d45c923704a8c4dc396603b5306a6b6b082)
 
 SHA-256: `2287ab0457240e1955f071ecd8ad8d45c923704a8c4dc396603b5306a6b6b082`
