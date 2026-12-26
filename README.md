@@ -70,3 +70,7 @@ and 142 edge cases give the same displays.
 ## Credits
 Original calculator by **TCS iON**. App icon by **Icon Place (Flaticon)**. Maths routines by the
 **LLVM Project**. Full list: [CREDITS.md](CREDITS.md).
+
+## Contributions
+
+Contributions are welcome, including bug reports, feature ideas and pull requests, so fork this repository (forks are welcome!).
