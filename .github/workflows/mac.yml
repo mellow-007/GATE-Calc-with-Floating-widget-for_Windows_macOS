@@ -10,3 +10,14 @@ jobs:
         with:
           name: GATE-Calculator-mac
           path: bin/GATE-Calculator-mac.zip
+      - name: Launch and screenshot
+        run: |
+          open "bin/GATE Calculator.app"
+          sleep 10
+          screencapture -x bin/screen.png
+          pgrep -x GATECalculator
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-screenshot
+          path: bin/screen.png
