@@ -15,12 +15,10 @@ Input is by mouse only, to build the habit of using an on-screen calculator.
 > **Notice for Mac users:** the Mac version is new and has not been fully tested.
 >
 > **Tested automatically:** it builds for Apple silicon and Intel, and the calculation and control logic tests pass on both.
-> On Apple silicon it also launches and draws the calculator window.
 >
 > **Not tested by hand on a real Mac:** clicking, dragging, the floating widget, Help scrolling, opacity, Always on top,
 > saved settings, the first-launch security prompt, launching on Intel and older macOS versions.
 >
-> **Known limits:** the window position is not saved, Cmd+Q is not set up (use **X**), and it may not stay over full-screen apps.
 
 <p align="center"><img src="docs/calculator.png" alt="GATE Calculator" width="600"></p>
 
