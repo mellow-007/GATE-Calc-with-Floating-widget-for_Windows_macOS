@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GATE Calculator for Windows</title>
-<meta name="description" content="A fully offline native Windows scientific calculator for GATE practice with a floating widget. No browser needed.">
+<title>GATE Calculator for Windows and Mac</title>
+<meta name="description" content="A fully offline native Windows and Mac scientific calculator for GATE practice with a floating widget. No browser needed.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f1f6fe;--card:#fff;--code:#e4edfb;--btn:#fff;--ink:#202124;--mute:#5f6368;--line:#cbdcf5;--blue:#0b57c2;--wash:#dbe8fd}
@@ -35,13 +35,13 @@ img[src="floating-widget.png"]{width:220px}
 .grid img[src="floating-widget.png"]{margin:0}
 #notes .grid{grid-template-columns:1fr;max-width:860px;margin:auto}#notes img{max-width:100%}
 </style>
-<script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><nav><b>GATE Calculator</b><a href="#features">Features</a><a href="#calculations">Calculations</a><a href="#security">Security</a><a href="#build">Build</a><button id="theme" type="button"></button></nav>
+<script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><nav><b>GATE Calculator</b><a href="#features">Features</a><a href="#calculations">Calculations</a><a href="#build">Build</a><button id="theme" type="button"></button></nav>
 <header class="hero">
-<h1>GATE Calculator for Windows</h1>
+<h1>GATE Calculator for Windows and Mac</h1>
 <p><b>Fully offline. Truly native.<br>No browser needed.</b></p>
-<p>The latest 2026 build of a scientific calculator for GATE practice, built fully in C++ for native experience. One <code>.exe</code> that opens straight on your desktop: no internet, no installation, no browser required.</p>
-<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Download for Windows</a><a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
-
+<p>The latest 2026 build of a scientific calculator for GATE practice, built fully in C++ for native experience. A native app that opens straight on your desktop: no internet, no installation, no browser required.</p>
+<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Download for Windows</a><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip">Download for Mac</a><a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
+<p><a href="#mac">Mac users: read what is and isn’t tested</a></p>
 </header>
 <main class="wrap">
 <section><div class="show">
@@ -56,11 +56,11 @@ img[src="floating-widget.png"]{width:220px}
 
 <section id="features"><h2>Features</h2><div class="grid">
 <div class="box"><h3>Fully offline</h3><p>Works without any internet connection.</p></div>
-<div class="box"><h3>Built in C++, faster</h3><p>A native Windows app written fully in C++, with no browser requirement.</p></div>
-<div class="box"><h3>Single file</h3><p>Download, double-click, use. Nothing to install.</p></div>
+<div class="box"><h3>Built in C++, faster</h3><p>Native apps for Windows and Mac, with a shared C++ engine and no browser requirement.</p></div>
+<div class="box"><h3>No installer</h3><p>Download, open, use. Nothing to install.</p></div>
 <div class="box"><h3>Full scientific set</h3><p>Trig, inverse, hyperbolic, logs, powers, roots, factorial, modulus and memory, in Deg or Rad.</p></div>
 <div class="box"><h3>Mouse input only</h3><p>The keyboard is disabled, as in the original. Press C before a new calculation.</p></div>
-<div class="box"><h3>Remembers settings</h3><p>Position, Always on top and opacity are saved in <code>%APPDATA%\GATECalculator</code>. To remove the app, delete the .exe and that folder.</p></div>
+<div class="box"><h3>Remembers settings</h3><p>Always on top and opacity are saved. Windows also saves the window position, in <code>%APPDATA%\GATECalculator</code>.</p></div>
 </div></section>
 
 <section><h2>Floating widget</h2><p>Minimise to a small bar and drag it anywhere. Maximise brings your calculation back. X closes the app.</p><div style="max-width:262px"><figure><img src="floating-widget.png" loading="lazy" alt="Floating widget"><figcaption><b>Floating widget</b></figcaption></figure></div></section>
@@ -68,9 +68,13 @@ img[src="floating-widget.png"]{width:220px}
 <section id="calculations"><h2>Calculations</h2><div class="grid"><figure><img src="arithmetic.png" loading="lazy" alt="Brackets and arithmetic"><figcaption><b>Brackets and arithmetic</b></figcaption></figure><figure><img src="trigonometry.png" loading="lazy" alt="Trigonometry"><figcaption><b>Trigonometry</b></figcaption></figure><figure><img src="inverse-trig.png" loading="lazy" alt="Inverse trigonometry"><figcaption><b>Inverse trigonometry</b></figcaption></figure><figure><img src="hyperbolic.png" loading="lazy" alt="Hyperbolic functions"><figcaption><b>Hyperbolic functions</b></figcaption></figure><figure><img src="logarithms.png" loading="lazy" alt="Logarithms"><figcaption><b>Logarithms</b></figcaption></figure><figure><img src="powers.png" loading="lazy" alt="Powers"><figcaption><b>Powers</b></figcaption></figure><figure><img src="exponent.png" loading="lazy" alt="Exponent"><figcaption><b>Exponent</b></figcaption></figure><figure><img src="roots.png" loading="lazy" alt="Roots"><figcaption><b>Roots</b></figcaption></figure><figure><img src="factorial.png" loading="lazy" alt="Factorial"><figcaption><b>Factorial</b></figcaption></figure><figure><img src="modulus.png" loading="lazy" alt="Modulus"><figcaption><b>Modulus</b></figcaption></figure><figure><img src="memory.png" loading="lazy" alt="Memory keys"><figcaption><b>Memory keys</b></figcaption></figure><figure><img src="radians.png" loading="lazy" alt="Deg and Rad modes"><figcaption><b>Deg and Rad modes</b></figcaption></figure></div></section>
 <section><h2>Help and instructions</h2><div class="grid"><figure><img src="help.png" loading="lazy" alt="Help page"><figcaption><b>Help page</b><br>Press Help for instructions, Back to return.</figcaption></figure><figure><img src="help-do.png" loading="lazy" alt="Help: how to use"><figcaption><b>Help: how to use</b></figcaption></figure><figure><img src="help-limits.png" loading="lazy" alt="Help: limits"><figcaption><b>Help: limits</b></figcaption></figure></div></section>
 <section><h2>Accuracy</h2><p>Results were compared with a public copy of the original page's script: 3,879 recorded key sequences and 142 edge cases give the same displays.</p></section>
-<section id="security"><h2>Security</h2><p>The app is not code-signed, so SmartScreen may warn you. If you trust your download source, choose <b>More info</b>, then <b>Run anyway</b>.</p>
-<p>SHA-256: <code>e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11</code><br><a href="https://www.virustotal.com/gui/file/e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11">VirusTotal report</a></p></section>
+<section id="mac"><div class="box"><h3>Notice for Mac users</h3>
+<p>The Mac version is new and has not been fully tested.</p>
+<p><b>Tested automatically:</b> it builds for Apple silicon and Intel, and the calculation and control logic tests pass on both.</p>
+<p><b>Not tested by hand on a real Mac:</b> clicking, dragging, the floating widget, Help scrolling, opacity, Always on top, saved settings, the first-launch security prompt, launching on Intel and older macOS versions.</p>
+<p><b>To open it:</b> unzip and open GATE Calculator (macOS 13.3 or newer). If macOS blocks it, go to System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p></div></section>
 <section id="build"><h2>Build it yourself</h2>
+<h3>Windows</h3>
 <p>You need 64-bit Windows and <a href="https://www.python.org/downloads/">Python 3.9 or newer</a>. When installing Python, tick <b>Add python.exe to PATH</b>.</p>
 <ol>
 <li>Get the source: <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/archive/refs/heads/main.zip">download the ZIP</a> and extract it.</li>
@@ -79,7 +83,15 @@ img[src="floating-widget.png"]{width:220px}
 <li>Build the app:<pre>build.bat</pre></li>
 <li>When you see <code>Built bin\GATE-Calculator.exe</code>, open the <code>bin</code> folder and double-click the file.</li>
 </ol>
-<p>If it says the calculator is still running, close it and run <code>build.bat</code> again.</p></section>
+<p>If it says the calculator is still running, close it and run <code>build.bat</code> again.</p>
+<h3>Mac</h3>
+<ol>
+<li>Install Apple’s command line tools. This step needs internet:<pre>xcode-select --install</pre></li>
+<li>Get the source: <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/archive/refs/heads/main.zip">download the ZIP</a> and extract it.</li>
+<li>In Terminal, type <code>cd </code>, drag the extracted folder into the window and press Enter.</li>
+<li>Build the app:<pre>sh mac/build.sh</pre></li>
+<li>Open the app in the <code>bin</code> folder.</li>
+</ol></section>
 </main>
 <footer><p>The original calculator design and help text belong to TCS. <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/blob/main/CREDITS.md">Credits and licence notes</a>.</p></footer><script>
 const root=document.documentElement,btn=document.getElementById("theme");
