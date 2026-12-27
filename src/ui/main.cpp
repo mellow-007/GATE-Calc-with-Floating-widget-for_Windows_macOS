@@ -51,6 +51,9 @@ static Settings loadSettings() {
 static void saveSettings(HWND h) {
     Settings s;
     s.onTop = g_app.onTop;
+    s.opacityOn = g_app.opacityOn;
+    s.calcOpacity = g_app.opacity[0];
+    s.widgetOpacity = g_app.opacity[1];
     RECT r;
     if (!IsIconic(h) && GetWindowRect(h, &r)) { s.hasPosition = true; s.x = r.left; s.y = r.top; }
     else {  // minimised to the taskbar: keep the position already saved
@@ -76,11 +79,22 @@ static void applyShape(HWND h) {
     GetClientRect(h, &r);
     SetWindowRgn(h, CreateRoundRectRgn(0, 0, r.right + 1, r.bottom + 1, (int)(10 * s), (int)(10 * s)), TRUE);
 }
+// The window is only made "layered" while it is see-through.
+static void applyOpacity(HWND h) {
+    const int percent = g_app.activeOpacity();
+    const LONG_PTR style = GetWindowLongPtrW(h, GWL_EXSTYLE);
+    const LONG_PTR wanted = percent < 100 ? style | WS_EX_LAYERED : style & ~(LONG_PTR)WS_EX_LAYERED;
+    if (wanted != style) SetWindowLongPtrW(h, GWL_EXSTYLE, wanted);
+    if (percent < 100) SetLayeredWindowAttributes(h, 0, (BYTE)((percent * 255 + 50) / 100), LWA_ALPHA);
+    if (wanted != style) InvalidateRect(h, nullptr, FALSE);
+}
+
 // Full, Help and widget sizes. The top-left corner stays put, as in the browser.
 static void resize(HWND h) {
     const SIZE z = pixelSize(h);
     SetWindowPos(h, nullptr, 0, 0, z.cx, z.cy, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
     applyShape(h);
+    applyOpacity(h);
     InvalidateRect(h, nullptr, FALSE);
 }
 static void applyOnTop(HWND h) {
@@ -143,7 +157,8 @@ static LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM w, LPARAM l) {
     case WM_SETCURSOR:
         if (LOWORD(l) == HTCLIENT) {
             const Part p = underCursor(h).part;
-            const bool hand = p == Part::Key || p == Part::Help || p == Part::MinMax || p == Part::Close || p == Part::Switch;
+            const bool hand = p == Part::Key || p == Part::Help || p == Part::MinMax || p == Part::Close || p == Part::Switch ||
+                              p == Part::OpacitySwitch || p == Part::Slider;
             SetCursor(LoadCursorW(nullptr, (LPCWSTR)(hand ? IDC_HAND : IDC_ARROW)));
             return TRUE;
         }
@@ -157,7 +172,9 @@ static LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM w, LPARAM l) {
         const float scrolled = g_app.scroll;
         point(h, l, x, y);
         g_app.move(x, y);
-        if (before != g_app.hover || scrolled != g_app.scroll) InvalidateRect(h, nullptr, FALSE);
+        applyOpacity(h);
+        if (before != g_app.hover || scrolled != g_app.scroll || g_app.pressed.part == Part::Slider)
+            InvalidateRect(h, nullptr, FALSE);
         return 0;
     }
     case WM_MOUSELEAVE:
@@ -169,6 +186,7 @@ static LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM w, LPARAM l) {
         SetCapture(h);
         point(h, l, x, y);
         g_app.down(x, y);
+        applyOpacity(h);
         InvalidateRect(h, nullptr, FALSE);
         return 0;
     case WM_LBUTTONUP: {
@@ -178,6 +196,7 @@ static LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM w, LPARAM l) {
         if (a == Action::Close) { DestroyWindow(h); return 0; }
         if (a == Action::Resize) resize(h);
         if (a == Action::OnTop) { applyOnTop(h); saveSettings(h); }
+        if (a == Action::Opacity) { applyOpacity(h); saveSettings(h); }
         InvalidateRect(h, nullptr, FALSE);
         return 0;
     }
@@ -272,6 +291,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
 
     const Settings saved = loadSettings();
     g_app.onTop = saved.onTop;
+    g_app.opacityOn = saved.opacityOn;
+    g_app.opacity[0] = saved.calcOpacity;
+    g_app.opacity[1] = saved.widgetOpacity;
 
     WNDCLASSW wc{};
     wc.lpfnWndProc = proc;
@@ -308,6 +330,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
     SetWindowPos(h, nullptr, left, top, z.cx, z.cy, SWP_NOZORDER);
     applyShape(h);
     applyOnTop(h);
+    applyOpacity(h);
     ShowWindow(h, show);
     for (MSG m; GetMessageW(&m, nullptr, 0, 0) > 0;) { TranslateMessage(&m); DispatchMessageW(&m); }
     discard();

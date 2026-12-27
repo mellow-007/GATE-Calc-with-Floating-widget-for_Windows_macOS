@@ -7,12 +7,15 @@
 
 constexpr float WIDGET_W = 200, WIDGET_H = 51;   // minimised bar
 constexpr float HELP_H = 334;                    // the original panel is 5px taller on the Help page
-constexpr float SWITCH_SPACE = 32;               // "Always on top" row added above the help text
+constexpr float SWITCH_SPACE = 132;              // "Always on top" and opacity rows added above the help text
 constexpr Rc R_HELPVIEW = {11, 54, 435, 263};
 constexpr Rc R_SWITCH = {21, 64, 415, 32};       // where it sits when scrolled to the top
 constexpr Rc R_SCROLL = {448, 54, 8, 263};
+constexpr Rc R_OPACITY = {21, 102, 415, 32};     // opacity on/off row, same scrolling as R_SWITCH
+constexpr Rc R_SLIDERS[2] = {{181, 134, 200, 28}, {181, 164, 200, 28}};  // 0 = calculator, 1 = widget
+constexpr int MIN_OPACITY = 30;                  // percent; lower would be hard to find again
 
-enum class Part { None, Header, Key, Radio, Help, MinMax, Close, Switch, ScrollThumb, ScrollTrack };
+enum class Part { None, Header, Key, Radio, Help, MinMax, Close, Switch, ScrollThumb, ScrollTrack, OpacitySwitch, Slider };
 struct Target {
     Part part = Part::None;
     int index = 0;  // BOXES index for Key, 0 = Deg / 1 = Rad for Radio
@@ -20,7 +23,7 @@ struct Target {
     bool operator!=(const Target& o) const { return !(*this == o); }
 };
 // What the window has to do after a mouse release.
-enum class Action { None, Close, Resize, OnTop };
+enum class Action { None, Close, Resize, OnTop, Opacity };
 
 // "keyPad_btn7" -> "7", "keyPad_MS" -> "MS"; empty for the two displays.
 std::string keyName(const char* id);
@@ -29,6 +32,9 @@ class Controller {
 public:
     Engine engine;
     bool degrees = true, help = false, mini = false, onTop = false;
+    bool opacityOn = false;
+    int opacity[2] = {100, 100};  // percent: calculator, widget
+    int activeOpacity() const { return opacityOn ? opacity[mini ? 1 : 0] : 100; }
     Target hover, pressed;
     float scroll = 0;
 
@@ -57,4 +63,5 @@ private:
     bool memTarget = false;
     float grab = 0;  // pointer offset inside the scroll thumb
     void scrollTo(float v);
+    void slide(int index, float x);
 };

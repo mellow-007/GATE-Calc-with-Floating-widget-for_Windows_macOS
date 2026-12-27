@@ -5,6 +5,7 @@ a native Windows app. It works offline from a single `.exe`, with nothing to ins
 
 Keep it above your notes, PDFs or mock tests with **Always on top**, or minimise it into a small
 **floating widget** that you can drag anywhere. Your current calculation is still there when you bring it back.
+You can also make the calculator and the widget see-through with separate **opacity sliders**.
 
 It is modelled on the TCS iON on-screen calculator, with trigonometric, inverse and hyperbolic functions,
 logarithms, powers, roots, factorial, modulus and memory keys, in Deg or Rad. Input is by mouse only, to
@@ -32,6 +33,16 @@ bring it back with your calculation still there. **X** closes the app.
 
 <img src="docs/floating-widget.png" alt="Floating widget" width="200">
 
+## Opacity sliders
+Open **Help** and turn on **Adjust opacity** to see your notes through the window.
+
+<img src="docs/opacity.png" alt="Opacity switch and sliders on the Help page" width="500">
+
+- **Calculator** sets the opacity of the full window, including the Help page, and changes it as you drag.
+- **Widget** sets the opacity of the floating widget, and applies when you minimise.
+- Both range from 30% to 100%. The switch is off by default, which keeps both at 100%.
+- Turning the switch off keeps your slider values for next time.
+
 ## Help and settings
 <table>
 <tr>
@@ -40,7 +51,7 @@ bring it back with your calculation still there. **X** closes the app.
 </tr>
 </table>
 
-The app remembers its position and the Always on top choice in `%APPDATA%\GATECalculator`.
+The app remembers its position, the Always on top choice and the opacity settings in `%APPDATA%\GATECalculator`.
 To remove it, delete `GATE-Calculator.exe` and that folder. Full-screen exam or game windows can still cover it.
 
 ## Security

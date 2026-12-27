@@ -97,6 +97,32 @@ void drawHelp(Painter& p, const UiState& s) {
     p.colour(0xffffff);
     p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(R_SWITCH.x + (c.onTop ? 395.0f : 377.0f), sy + 16), 7, 7), p.brush);
 
+    // Opacity box: on/off switch and one slider each for the calculator and the widget.
+    const float by = R_OPACITY.y - c.scroll;
+    p.fill(rf(R_OPACITY.x, by, R_OPACITY.w, 94), 0xaaaaaa, 4);
+    p.fill(rf(R_OPACITY.x + 1, by + 1, R_OPACITY.w - 2, 92), 0xf1f1f1, 3);
+    p.text(L"Adjust opacity", 14, rf(R_OPACITY.x + 11, by + 8, 200, 20), 13, true, 0x000000,
+           DWRITE_TEXT_ALIGNMENT_LEADING);
+    p.fill(rf(R_OPACITY.x + 368, by + 7, 36, 18), c.opacityOn ? 0x2ecc71 : 0x999999, 9);
+    p.colour(0xffffff);
+    p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(R_OPACITY.x + (c.opacityOn ? 395.0f : 377.0f), by + 16), 7, 7), p.brush);
+    const wchar_t* names[] = {L"Calculator", L"Widget"};
+    for (int i = 0; i < 2; ++i) {
+        const Rc& r = R_SLIDERS[i];
+        const float mid = r.y + r.h / 2 - c.scroll;
+        const float done = r.w * (c.opacity[i] - MIN_OPACITY) / (100 - MIN_OPACITY);
+        const unsigned ink = c.opacityOn ? 0x000000 : 0x999999;
+        const std::wstring value = std::to_wstring(c.opacity[i]) + L"%";
+        p.text(names[i], wcslen(names[i]), rf(R_OPACITY.x + 11, mid - 8, 120, 20), 13, false, ink,
+               DWRITE_TEXT_ALIGNMENT_LEADING);
+        p.text(value.c_str(), value.size(), rf(r.x + r.w + 10, mid - 8, 40, 20), 13, false, ink,
+               DWRITE_TEXT_ALIGNMENT_LEADING);
+        p.fill(rf(r.x, mid - 2, r.w, 4), 0xcccccc, 2);
+        p.fill(rf(r.x, mid - 2, done, 4), c.opacityOn ? 0x4286f3 : 0xaaaaaa, 2);
+        p.colour(c.opacityOn ? 0x4286f3 : 0xaaaaaa);
+        p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(r.x + done, mid), 7, 7), p.brush);
+    }
+
     const float ty = oy + SWITCH_SPACE;
     for (const HelpLine& l : HELP_LINES) {
         const float y = ty + l.y;

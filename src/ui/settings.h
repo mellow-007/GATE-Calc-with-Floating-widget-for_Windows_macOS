@@ -3,7 +3,8 @@
 #include <string>
 
 struct Settings {
-    bool hasPosition = false, onTop = false;
+    bool hasPosition = false, onTop = false, opacityOn = false;
+    int calcOpacity = 100, widgetOpacity = 100;
     int x = 0, y = 0;
 };
 Settings parseSettings(const std::string& text);

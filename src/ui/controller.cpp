@@ -38,6 +38,12 @@ Target Controller::hit(float x, float y) const {
     if (help) {
         const Rc sw{R_SWITCH.x, R_SWITCH.y - scroll, R_SWITCH.w, R_SWITCH.h};
         if (inside(R_HELPVIEW, x, y) && inside(sw, x, y)) return {Part::Switch};
+        if (inside(R_HELPVIEW, x, y)) {
+            const float cy = y + scroll;  // position in the unscrolled page
+            if (inside(R_OPACITY, x, cy)) return {Part::OpacitySwitch};
+            for (int i = 0; i < 2; ++i)
+                if (opacityOn && inside(R_SLIDERS[i], x, cy)) return {Part::Slider, i};
+        }
         if (inside(thumbRect(), x, y)) return {Part::ScrollThumb};
         if (inside(R_SCROLL, x, y)) return {Part::ScrollTrack};
         return {};
@@ -57,11 +63,19 @@ void Controller::move(float x, float y) {
         const float range = R_SCROLL.h - thumbRect().h;
         if (range > 0) scrollTo((y - grab - R_SCROLL.y) / range * maxScroll());
     }
+    if (pressed.part == Part::Slider) slide(pressed.index, x);
     hover = hit(x, y);
+}
+
+void Controller::slide(int index, float x) {
+    const Rc& r = R_SLIDERS[index];
+    const float p = std::min(1.0f, std::max(0.0f, (x - r.x) / r.w));
+    opacity[index] = MIN_OPACITY + static_cast<int>(p * (100 - MIN_OPACITY) + 0.5f);
 }
 
 void Controller::down(float x, float y) {
     hover = pressed = hit(x, y);
+    if (pressed.part == Part::Slider) slide(pressed.index, x);
     if (pressed.part == Part::ScrollThumb) grab = y - thumbRect().y;
     if (pressed.part == Part::ScrollTrack)
         scrollTo(scroll + (y < thumbRect().y ? -HELP_VIEW_H : HELP_VIEW_H) * 0.875f);
@@ -72,6 +86,7 @@ Action Controller::up(float x, float y) {
     const Target was = pressed, now = hit(x, y);
     pressed = Target{};
     hover = now;
+    if (was.part == Part::Slider) return Action::Opacity;  // save, wherever the drag ended
     if (was != now) return Action::None;
     Action result = Action::None;
     switch (now.part) {
@@ -80,6 +95,7 @@ Action Controller::up(float x, float y) {
     case Part::Help: help = !help; result = Action::Resize; break;
     case Part::MinMax: mini = !mini; result = Action::Resize; break;
     case Part::Close: return Action::Close;
+    case Part::OpacitySwitch: opacityOn = !opacityOn; result = Action::Opacity; break;
     case Part::Switch: onTop = !onTop; result = Action::OnTop; break;
     default: break;
     }
