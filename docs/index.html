@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE Calculator with Floating Widget for Windows</title>
+<meta name="description" content="An unofficial, offline scientific calculator for GATE practice on Windows, with a floating widget, Always on top and opacity controls.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#eef1f4;--card:#fff;--ink:#17212b;--mute:#526170;--line:#c9d1da;--blue:#1d5fa8;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#121920;--card:#1b242e;--ink:#e8edf2;--mute:#a3b1bf;--line:#33404d;--blue:#79b4f2;--on:#0d1620}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:0 20px}
+header{padding-top:56px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 16px}
+h2{font-size:1.5rem;margin:72px 0 12px}
+p{max-width:65ch}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block;border-radius:4px}
+.btn{display:inline-block;background:var(--blue);color:var(--on);padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;margin-right:16px}
+.small{font-size:.9rem;color:var(--mute)}
+.stage{position:relative;margin-top:32px;padding:24px 24px 80px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.stage>img,.shot{margin:auto}
+#widget{position:absolute;right:16px;bottom:16px;width:min(260px,70%);cursor:grab;touch-action:none;box-shadow:0 8px 24px #0006}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-size:.95rem;padding:7px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}
+.cols h3{margin-bottom:0}
+code{overflow-wrap:anywhere;font-size:.85em}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:6px;overflow-x:auto}
+footer{margin-top:72px;padding-bottom:40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1>GATE calculator that floats over your notes</h1>
+<p>A scientific calculator for GATE practice, modelled on the TCS iON on-screen calculator. One offline <code>.exe</code> for 64-bit Windows 10 and 11, with nothing to install.</p>
+<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Download for Windows</a> <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source on GitHub</a></p>
+<p class="small">Unofficial project, not made or endorsed by TCS.</p>
+<div class="stage">
+<img src="calculator.png" width="693" height="492" alt="The calculator window">
+<img id="widget" src="floating-widget.png" width="400" height="102" alt="The floating widget. Drag it around.">
+</div>
+<p class="small">Try dragging the small widget, as you would on your desktop.</p>
+</header>
+<main>
+<h2>Stays with you while you study</h2>
+<div class="cols">
+<div><h3>Floating widget</h3><p>Minimise to a small bar and drag it anywhere. Your calculation is still there when you maximise.</p></div>
+<div><h3>Always on top</h3><p>Keep the calculator above PDFs and mock tests. Full-screen exam or game windows can still cover it.</p></div>
+<div><h3>Adjustable opacity</h3><p>Set the calculator and widget separately, from 30% to 100%.</p></div>
+</div>
+
+<h2>What it calculates</h2>
+<p>Deg and Rad modes and memory keys included. Input is by mouse only, to build the habit of using an on-screen calculator. Press <b>C</b> before a new calculation.</p>
+<div class="keys" id="keys"></div>
+<img class="shot" id="shot" src="arithmetic.png" alt="Arithmetic example">
+
+<h2>Before you run it</h2>
+<p>The app is not code-signed, so SmartScreen may warn you. If you trust where you downloaded it, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+<p>SHA-256:<br><code>e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11</code><br>
+<a href="https://www.virustotal.com/gui/file/e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11">See the VirusTotal report</a></p>
+
+<h2>Build it yourself</h2>
+<p>With Python 3.9 or newer, run this in the project folder. The program appears in <code>bin\</code>.</p>
+<pre>pip install ziglang
+build.bat</pre>
+</main>
+<footer>
+<p class="small">The original calculator design and help text belong to TCS. See <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/blob/main/CREDITS.md">full credits and licence notes</a>.</p>
+</footer>
+<script>
+const items={arithmetic:"Arithmetic",trigonometry:"Trigonometry","inverse-trig":"Inverse trig",hyperbolic:"Hyperbolic",logarithms:"Logarithms",powers:"Powers",exponent:"Exponent",roots:"Roots",factorial:"Factorial",modulus:"Modulus",memory:"Memory",radians:"Radians"};
+const keys=document.getElementById("keys"),shot=document.getElementById("shot");
+for(const [file,name] of Object.entries(items)){
+  const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed",file==="arithmetic");
+  b.onclick=()=>{shot.src=file+".png";shot.alt=name+" example";for(const o of keys.children)o.setAttribute("aria-pressed",o===b)};
+  keys.append(b);
+}
+const w=document.getElementById("widget");let start;
+w.ondragstart=()=>false;
+w.onpointerdown=e=>{w.setPointerCapture(e.pointerId);start=[e.clientX-w.offsetLeft,e.clientY-w.offsetTop]};
+w.onpointermove=e=>{if(!start)return;const p=w.parentElement;
+  const x=Math.max(0,Math.min(e.clientX-start[0],p.clientWidth-w.offsetWidth)),y=Math.max(0,Math.min(e.clientY-start[1],p.clientHeight-w.offsetHeight));
+  Object.assign(w.style,{left:x+"px",top:y+"px",right:"auto",bottom:"auto"})};
+w.onpointerup=w.onpointercancel=()=>start=null;
+</script>
+</body>
+</html>
