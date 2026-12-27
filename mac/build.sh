@@ -3,7 +3,8 @@
 set -e
 cd "$(dirname "$0")/.."
 APP="bin/GATE Calculator.app/Contents"
-mkdir -p "$APP/MacOS"
+mkdir -p "$APP/MacOS" "$APP/Resources"
+cp mac/app.icns "$APP/Resources/app.icns"
 # llvm_math.h was merged without its ARM-only headers, so on a temporary copy of
 # the sources we hide ARM from it and it uses its portable C++ code instead.
 rm -rf bin/src && cp -R src bin/src
@@ -14,6 +15,7 @@ cat > "$APP/Info.plist" << 'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>GATECalculator</string>
+<key>CFBundleIconFile</key><string>app</string>
 <key>CFBundleIdentifier</key><string>io.github.mellow-007.gatecalculator</string>
 <key>CFBundleName</key><string>GATE Calculator</string>
 <key>CFBundlePackageType</key><string>APPL</string>
