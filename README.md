@@ -55,9 +55,9 @@ The app remembers its position, the Always on top choice and the opacity setting
 To remove it, delete `GATE-Calculator.exe` and that folder. Full-screen exam or game windows can still cover it.
 
 ## Security
-[![VirusTotal](https://img.shields.io/badge/VirusTotal-View%20report-394EFF?logo=virustotal)](https://www.virustotal.com/gui/file/2287ab0457240e1955f071ecd8ad8d45c923704a8c4dc396603b5306a6b6b082)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-View%20report-394EFF?logo=virustotal)](https://www.virustotal.com/gui/file/e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11)
 
-SHA-256: `2287ab0457240e1955f071ecd8ad8d45c923704a8c4dc396603b5306a6b6b082`
+SHA-256: `e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11`
 
 ## Build it yourself
 You can verify source code and build exe file yourself under 10 mins.
