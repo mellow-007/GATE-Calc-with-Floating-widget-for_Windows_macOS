@@ -19,6 +19,7 @@ Input is by mouse only, to build the habit of using an on-screen calculator.
 > **Not tested by hand on a real Mac:** clicking, dragging, the floating widget, Help scrolling, opacity, Always on top,
 > saved settings, the first-launch security prompt, launching on Intel and older macOS versions.
 >
+> 
 
 <p align="center"><img src="docs/calculator.png" alt="GATE Calculator" width="600"></p>
 
