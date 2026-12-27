@@ -70,11 +70,6 @@ Open **Help** and turn on **Adjust opacity** to see your notes through the windo
 The app remembers its position, the Always on top choice and the opacity settings in `%APPDATA%\GATECalculator`.
 To remove it, delete `GATE-Calculator.exe` and that folder. Full-screen exam or game windows can still cover it.
 
-## Security (Windows)
-[![VirusTotal](https://img.shields.io/badge/VirusTotal-View%20report-394EFF?logo=virustotal)](https://www.virustotal.com/gui/file/e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11)
-
-SHA-256: `e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11`
-
 ## Build it yourself
 
 ### Windows
