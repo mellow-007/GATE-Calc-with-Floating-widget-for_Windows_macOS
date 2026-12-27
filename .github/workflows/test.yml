@@ -1,0 +1,25 @@
+name: Mac tests
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tests (same maths settings as mac/build.sh)
+        run: |
+          sed -i.bak 's/^#if defined(__aarch64__) || defined(__arm64__) || defined(_M_ARM64)/#if 0/' src/llvm_math.h
+          FLAGS="-std=c++17 -O2 -ffp-contract=off -mmacosx-version-min=13.3"
+          clang++ $FLAGS src/engine.cpp src/jsnum.cpp tests/tests.cpp -o engine_tests
+          clang++ $FLAGS src/engine.cpp src/jsnum.cpp src/ui/controller.cpp src/ui/settings.cpp tests/ui_tests.cpp -o ui_tests
+      - name: Recorded sequences
+        run: ./engine_tests tests/vectors.tsv
+      - name: Edge cases
+        if: always()
+        run: ./engine_tests tests/edge_vectors.tsv
+      - name: Mouse, widget, Help, settings
+        if: always()
+        run: ./ui_tests tests/vectors.tsv
