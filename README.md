@@ -7,9 +7,7 @@ Keep it above your notes, PDFs or mock tests with **Always on top**, or minimise
 **floating widget** that you can drag anywhere. Your current calculation is still there when you bring it back.
 You can also make the calculator and the widget see-through with separate **opacity sliders**.
 
-It is modelled on the TCS iON on-screen calculator, with trigonometric, inverse and hyperbolic functions,
-logarithms, powers, roots, factorial, modulus and memory keys, in Deg or Rad. Input is by mouse only, to
-build the habit of using an on-screen calculator.
+Input is by mouse only, to build the habit of using an on-screen calculator.
 
 ### [⬇ Download GATE-Calculator.exe](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe)
 ### [⬇ Download for Mac](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip)
