@@ -35,7 +35,7 @@ Use the mouse: the keyboard is disabled, as in the original. Press **C** before 
 ## Run it on a Mac
 1. Download `GATE-Calculator-mac.zip` using the link at the top and unzip it.
 2. Open **GATE Calculator**. You can move it to Applications first.
-3. The app is not notarised by Apple, so macOS may block it. If you trust where you downloaded it from, open
+3. The app is not notarised by Apple, so macOS may block it. open
    **System Settings → Privacy & Security** and click **Open Anyway**.
 
 For macOS 13.3 or newer. Always on top and opacity settings are saved. To remove it, delete the app.
