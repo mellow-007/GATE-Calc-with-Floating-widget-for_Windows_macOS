@@ -1,0 +1,142 @@
+5 Div 0 Enter|Infinity|5/0|0
+5 Div 0 Enter 7 Plus 1 Enter|Infinity|5/0|0
+5 Div 0 Enter AllClr 7 Plus 1 Enter|8|7+1|0
+0 Div 0 Enter|NaN|0/0|0
+4 InverseSign SquareRoot|NaN|sqrt(-4)|0
+9 0 Tg Plus 1 Enter|Math Error|tand(90)|0
+9 0 Cosin|0|cosd(90)|0
+1 8 0 Sin|0|sind(180)|0
+1 7 1 Fact|Infinity|fact(171)|0
+1 7 0 Fact|7.257415615307994e+306|fact(170)|0
+5 InverseSign Fact|Math Error|fact(-5)|0
+2 Asin|Math Error|asind(2)|0
+2 Acos AllClr 9|9||0
+0 Ln|-Infinity|ln(0)|0
+0 Inverse|Infinity|reciproc(0)|0
+1 2 3 4 5 6 7 8 9 0|123456789||0
+0 Dot 0 0 0 0 0 0 0 0 1|0.0000000||0
+Dot Dot 5|0.5||0
+1 Dot 2 Dot 3|1.23||0
+0 0 7|7||0
+1 2 3 Back Back Back Back|0||0
+5 InverseSign Back|0||0
+2 Plus 3 Enter Back|5|2+3|0
+8 Square Back|64|sqr(8)|0
+9 AllClr Back|0||0
+2 Plus 3 Mult 4 Enter|14|2+3*4|0
+2 Mult 3 Plus 4 Enter|10|2*3+4|0
+1 0 Minus 4 Minus 3 Enter|3|10-4-3|0
+1 0 0 Div 5 Div 2 Enter|10|100/5/2|0
+2 Plus 3 Enter Enter Enter|5|2+3|0
+2 Plus Enter|4|2+2|0
+2 Plus Mult 3 Enter|6|2*3|0
+2 Mult Open 3 Plus 4 Close Enter|14|2*(3+4)|0
+Open Open 2 Plus 3 Close Mult Open 4 Minus 1 Close Close Enter|15|((2+3)*(4-1))|0
+Open Open Open 1 Plus 2 Close Close Close Enter|3|(((1+2)))|0
+2 Close Enter|2|2|0
+Open 2 Plus 3 Enter|5|(2+3|0
+5 Plus Open 3 Close Square Enter|14|5+sqr(3)|0
+2 YpowX 3 YpowX 2 Enter|64|2^3^2|0
+2 7 YrootX 3 Enter|3|27yroot3|0
+8 YlogX 2 Enter|3|8logxBasey2|0
+7 Mod 3 Enter|1|7mod3|0
+5 0 % 1 0 Enter|5|50%10|0
+2 EXP 3 Enter|2000|2e+3|0
+2 EXP 3 InverseSign Enter|0.002|2e-3|0
+1 Dot 5 EXP 8 Mult 2 Enter|300000000|1.5e+8*2|0
+0 Dot 1 Plus 0 Dot 2 Enter|0.3|0.1+0.2|0
+1 Div 3 Enter|0.3333333333333333|1/3|0
+2 Div 3 Mult 3 Enter|2|2/3*3|0
+9 9 9 9 9 9 9 9 9 Mult 9 9 9 9 9 9 9 9 9 Enter|999999998000000000|999999999*999999999|0
+1 Div 9 9 9 9 9 9 9 9 9 Enter|1.000000001e-9|1/999999999|0
+1 0 0 0 0 0 0 0 0 Plus 1 Enter|100000001|100000000+1|0
+Pi Sin|0.05480366514878953|sind(3.141592653589793)|0
+E Ln|1|ln(2.718281828459045)|0
+3 0 Sin|0.5|sind(30)|0
+6 0 Cosin|0.5|cosd(60)|0
+4 5 Tg|1|tand(45)|0
+1 Dot 5 Fact|1.3293403881791384|fact(1.5)|0
+2 5 10X|1.000000e+25|powten(25)|0
+1 2 10X|1000000000000|powten(12)|0
+1 0 0 0 Exp|Infinity|powe(1000)|0
+5 MS 3 Plus MR Enter|8|3+5|1
+5 M+ 5 M+ MR|10||1
+9 M- MR|-9||1
+5 MS MC MR|0||0
+5 MS AllClr MR|5||1
+5 Div 0 Enter MS MR|Infinity|5/0|0
+rad Pi InverseSign|-3.141592653589793||0
+rad Pi Inverse|0.3183098861837907|reciproc(3.141592653589793)|0
+rad Pi Square|9.869604401089358|sqr(3.141592653589793)|0
+rad Pi SquareRoot|1.7724538509055159|sqrt(3.141592653589793)|0
+rad Pi Cube|31.006276680299816|cube(3.141592653589793)|0
+rad Pi CubeRoot|1.4645918875615231|cuberoot(3.141592653589793)|0
+rad Pi Ln|1.1447298858494002|ln(3.141592653589793)|0
+rad Pi Lg|0.4971498726941338|log(3.141592653589793)|0
+rad Pi Exp|23.140692632779267|powe(3.141592653589793)|0
+rad Pi Sin|0|sinr(3.141592653589793)|0
+rad Pi Cosin|-1|cosr(3.141592653589793)|0
+rad Pi Tg|0|tanr(3.141592653589793)|0
+rad Pi Fact|7.188082728976035|fact(3.141592653589793)|0
+rad Pi 10X|1385.4557313670107|powten(3.141592653589793)|0
+rad Pi AsinH|1.8622957433108482|sinh-1r(3.141592653589793)|0
+rad Pi AcosH|1.8115262724608532|cosh-1r(3.141592653589793)|0
+rad Pi AtanH|NaN|tanh-1r(3.141592653589793)|0
+rad Pi Abs|3.141592653589793|abs(3.141592653589793)|0
+rad Pi LogBase2|1.651496129472319|logXbase2(3.141592653589793)|0
+rad Pi Asin|Math Error|asinr(3.141592653589793)|0
+rad Pi Acos|Math Error|acosr(3.141592653589793)|0
+rad Pi Atan|1.2626272556789118|atanr(3.141592653589793)|0
+rad Pi SinH|11.548739357257746|sinhr(3.141592653589793)|0
+rad Pi CosinH|11.591953275521517|coshr(3.141592653589793)|0
+rad Pi TgH|0.9962720762207501|tanhr(3.141592653589793)|0
+0 InverseSign|0||0
+0 Inverse|Infinity|reciproc(0)|0
+0 Square|0|sqr(0)|0
+0 SquareRoot|0|sqrt(0)|0
+0 Cube|0|cube(0)|0
+0 CubeRoot|0|cuberoot(0)|0
+0 Ln|-Infinity|ln(0)|0
+0 Lg|-Infinity|log(0)|0
+0 Exp|1|powe(0)|0
+0 Sin|0|sind(0)|0
+0 Cosin|1|cosd(0)|0
+0 Tg|0|tand(0)|0
+0 Fact|1|fact(0)|0
+0 10X|1|powten(0)|0
+0 AsinH|0|sinh-1d(0)|0
+0 AcosH|NaN|cosh-1d(0)|0
+0 AtanH|0|tanh-1d(0)|0
+0 Abs|0|abs(0)|0
+0 LogBase2|-Infinity|logXbase2(0)|0
+0 Asin|0|asind(0)|0
+0 Acos|90|acosd(0)|0
+0 Atan|0|atand(0)|0
+0 SinH|0|sinhd(0)|0
+0 CosinH|1|coshd(0)|0
+0 TgH|0|tanhd(0)|0
+1 InverseSign InverseSign|1||0
+1 InverseSign Inverse|-1|reciproc(-1)|0
+1 InverseSign Square|1|sqr(-1)|0
+1 InverseSign SquareRoot|NaN|sqrt(-1)|0
+1 InverseSign Cube|-1|cube(-1)|0
+1 InverseSign CubeRoot|-1|cuberoot(-1)|0
+1 InverseSign Ln|NaN|ln(-1)|0
+1 InverseSign Lg|NaN|log(-1)|0
+1 InverseSign Exp|0.36787944117144233|powe(-1)|0
+1 InverseSign Sin|-0.01745240643728351|sind(-1)|0
+1 InverseSign Cosin|0.9998476951563913|cosd(-1)|0
+1 InverseSign Tg|-0.017455064928217585|tand(-1)|0
+1 InverseSign Fact|Math Error|fact(-1)|0
+1 InverseSign 10X|0.1|powten(-1)|0
+1 InverseSign AsinH|-0.8813735870195428|sinh-1d(-1)|0
+1 InverseSign AcosH|NaN|cosh-1d(-1)|0
+1 InverseSign AtanH|-Infinity|tanh-1d(-1)|0
+1 InverseSign Abs|1|abs(-1)|0
+1 InverseSign LogBase2|NaN|logXbase2(-1)|0
+1 InverseSign Asin|-90|asind(-1)|0
+1 InverseSign Acos|180|acosd(-1)|0
+1 InverseSign Atan|-45|atand(-1)|0
+1 InverseSign SinH|-1.1752011936438014|sinhd(-1)|0
+1 InverseSign CosinH|1.5430806348152437|coshd(-1)|0
+1 InverseSign TgH|-0.7615941559557649|tanhd(-1)|0
