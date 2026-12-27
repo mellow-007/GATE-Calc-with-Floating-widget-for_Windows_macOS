@@ -1,92 +1,73 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GATE Calculator with Floating Widget for Windows</title>
-<meta name="description" content="An unofficial, offline scientific calculator for GATE practice on Windows, with a floating widget, Always on top and opacity controls.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE Calculator for Windows</title>
+<meta name="description" content="A fully offline native Windows scientific calculator for GATE practice with a floating widget. No browser needed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#eef1f4;--card:#fff;--ink:#17212b;--mute:#526170;--line:#c9d1da;--blue:#1d5fa8;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#121920;--card:#1b242e;--ink:#e8edf2;--mute:#a3b1bf;--line:#33404d;--blue:#79b4f2;--on:#0d1620}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-main,header,footer{max-width:960px;margin:auto;padding:0 20px}
-header{padding-top:56px}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 16px}
-h2{font-size:1.5rem;margin:72px 0 12px}
-p{max-width:65ch}
-a{color:var(--blue)}
-img{max-width:100%;height:auto;display:block;border-radius:4px}
-.btn{display:inline-block;background:var(--blue);color:var(--on);padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;margin-right:16px}
-.small{font-size:.9rem;color:var(--mute)}
-.stage{position:relative;margin-top:32px;padding:24px 24px 80px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.stage>img,.shot{margin:auto}
-#widget{position:absolute;right:16px;bottom:16px;width:min(260px,70%);cursor:grab;touch-action:none;box-shadow:0 8px 24px #0006}
-.keys{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-button{font:inherit;font-size:.95rem;padding:7px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;cursor:pointer}
-button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}
-.cols h3{margin-bottom:0}
-code{overflow-wrap:anywhere;font-size:.85em}
-pre{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:6px;overflow-x:auto}
-footer{margin-top:72px;padding-bottom:40px;border-top:1px solid var(--line)}
+:root{color-scheme:light;--bg:#fff;--code:#f1f3f4;--btn:#fff;--ink:#202124;--mute:#5f6368;--line:#dadce0;--blue:#0b57c2;--wash:#f1f5fd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);align-items:center;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 24px}
+nav b{color:var(--blue);margin-right:auto}nav a{color:var(--mute);text-decoration:none;font-weight:500}nav a:hover{color:var(--blue)}
+.hero{background:var(--wash);text-align:center;padding:56px 24px}.hero p{margin-left:auto;margin-right:auto}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:400;line-height:1.2;margin:0 0 12px}h2{font-size:1.65rem;font-weight:400;margin:0 0 16px}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}section{margin-top:56px}p,li{max-width:70ch}a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block;margin:auto}
+.btn{display:inline-block;background:var(--blue);color:var(--btn);padding:10px 24px;border-radius:4px;font-weight:500;text-decoration:none;margin:0 16px 8px 0}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.box,figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg)}
+.box h3{margin:0;font-size:1.15rem;font-weight:500}.box p{margin:8px 0 0;color:var(--mute)}
+figure{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+pre{background:var(--code);padding:12px 16px;border-radius:4px;overflow-x:auto}code{overflow-wrap:anywhere}
+footer{margin-top:64px;background:#202124;color:#dadce0;padding:32px 24px;font-size:.9rem;text-align:center}footer a{color:#8ab4f8}footer p{margin:auto}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b2230;--ink:#e6eaf2;--mute:#b3bccb;--line:#343e52;--blue:#93bbff;--wash:#222d42;--code:#252e40;--btn:#10203c}
+#theme{font:500 .9rem Roboto,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;padding:0;cursor:pointer}
+:root[data-theme="dark"] .box,:root[data-theme="dark"] figure{background:#212a3b}
+:root[data-theme="dark"] img{filter:brightness(.9)}
+:root[data-theme="dark"] footer{background:#151b27}
 </style>
-</head>
-<body>
-<header>
-<h1>GATE calculator that floats over your notes</h1>
-<p>A scientific calculator for GATE practice, modelled on the TCS iON on-screen calculator. One offline <code>.exe</code> for 64-bit Windows 10 and 11, with nothing to install.</p>
-<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Download for Windows</a> <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source on GitHub</a></p>
-<p class="small">Unofficial project, not made or endorsed by TCS.</p>
-<div class="stage">
-<img src="calculator.png" width="693" height="492" alt="The calculator window">
-<img id="widget" src="floating-widget.png" width="400" height="102" alt="The floating widget. Drag it around.">
-</div>
-<p class="small">Try dragging the small widget, as you would on your desktop.</p>
+<script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><nav><b>GATE Calculator</b><a href="#features">Features</a><a href="#calculations">Calculations</a><a href="#security">Security</a><a href="#build">Build</a><button id="theme" type="button"></button></nav>
+<header class="hero">
+<h1>GATE Calculator for Windows</h1>
+<p><b>Fully offline. Truly native.<br>No browser needed.</b></p>
+<p>The latest 2026 build of a scientific calculator for GATE practice, built fully in C++ for native experience. One <code>.exe</code> that opens straight on your desktop: no internet, no installation, no browser required.</p>
+<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Download for Windows</a><a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
+
 </header>
-<main>
-<h2>Stays with you while you study</h2>
-<div class="cols">
-<div><h3>Floating widget</h3><p>Minimise to a small bar and drag it anywhere. Your calculation is still there when you maximise.</p></div>
-<div><h3>Always on top</h3><p>Keep the calculator above PDFs and mock tests. Full-screen exam or game windows can still cover it.</p></div>
-<div><h3>Adjustable opacity</h3><p>Set the calculator and widget separately, from 30% to 100%.</p></div>
-</div>
+<main class="wrap">
+<section><div class="grid" style="align-items:center">
+<figure><img src="calculator.png" width="693" height="492" alt="GATE Calculator window"><figcaption><b>Calculator</b></figcaption></figure>
+<figure><img src="floating-widget.png" width="400" height="102" alt="Floating widget"><figcaption><b>Floating widget</b></figcaption></figure>
+</div></section>
 
-<h2>What it calculates</h2>
-<p>Deg and Rad modes and memory keys included. Input is by mouse only, to build the habit of using an on-screen calculator. Press <b>C</b> before a new calculation.</p>
-<div class="keys" id="keys"></div>
-<img class="shot" id="shot" src="arithmetic.png" alt="Arithmetic example">
+<section id="features"><h2>Features</h2><div class="grid">
+<div class="box"><h3>Fully offline</h3><p>Works without any internet connection.</p></div>
+<div class="box"><h3>Built in C++, faster</h3><p>A native Windows app written fully in C++, with no browser requirement.</p></div>
+<div class="box"><h3>Single file</h3><p>Download, double-click, use. Nothing to install.</p></div>
+<div class="box"><h3>Full scientific set</h3><p>Trig, inverse, hyperbolic, logs, powers, roots, factorial, modulus and memory, in Deg or Rad.</p></div>
+<div class="box"><h3>Mouse input only</h3><p>The keyboard is disabled, as in the original. Press C before a new calculation.</p></div>
+<div class="box"><h3>Remembers settings</h3><p>Position, Always on top and opacity are saved in <code>%APPDATA%\GATECalculator</code>. To remove the app, delete the .exe and that folder.</p></div>
+</div></section>
 
-<h2>Before you run it</h2>
-<p>The app is not code-signed, so SmartScreen may warn you. If you trust where you downloaded it, choose <b>More info</b>, then <b>Run anyway</b>.</p>
-<p>SHA-256:<br><code>e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11</code><br>
-<a href="https://www.virustotal.com/gui/file/e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11">See the VirusTotal report</a></p>
-
-<h2>Build it yourself</h2>
-<p>With Python 3.9 or newer, run this in the project folder. The program appears in <code>bin\</code>.</p>
-<pre>pip install ziglang
-build.bat</pre>
+<section><h2>Floating widget</h2><p>Minimise to a small bar and drag it anywhere. Maximise brings your calculation back. X closes the app.</p><div style="max-width:420px"><figure><img src="floating-widget.png" loading="lazy" alt="Floating widget"><figcaption><b>Floating widget</b></figcaption></figure></div></section>
+<section><h2>Always on top and opacity</h2><p>Keep it above notes, PDFs and mock tests. Open Help and turn on Adjust opacity to set the calculator and widget separately, from 30% to 100%. The calculator changes as you drag; the widget's setting applies when you minimise. Both switches are off by default.</p><div class="grid"><figure><img src="opacity.png" loading="lazy" alt="Opacity switch and sliders"><figcaption><b>Opacity switch and sliders</b></figcaption></figure><figure><img src="always-on-top.png" loading="lazy" alt="Always on top switch"><figcaption><b>Always on top switch</b></figcaption></figure></div></section>
+<section id="calculations"><h2>Calculations</h2><div class="grid"><figure><img src="arithmetic.png" loading="lazy" alt="Brackets and arithmetic"><figcaption><b>Brackets and arithmetic</b></figcaption></figure><figure><img src="trigonometry.png" loading="lazy" alt="Trigonometry"><figcaption><b>Trigonometry</b></figcaption></figure><figure><img src="inverse-trig.png" loading="lazy" alt="Inverse trigonometry"><figcaption><b>Inverse trigonometry</b></figcaption></figure><figure><img src="hyperbolic.png" loading="lazy" alt="Hyperbolic functions"><figcaption><b>Hyperbolic functions</b></figcaption></figure><figure><img src="logarithms.png" loading="lazy" alt="Logarithms"><figcaption><b>Logarithms</b></figcaption></figure><figure><img src="powers.png" loading="lazy" alt="Powers"><figcaption><b>Powers</b></figcaption></figure><figure><img src="exponent.png" loading="lazy" alt="Exponent"><figcaption><b>Exponent</b></figcaption></figure><figure><img src="roots.png" loading="lazy" alt="Roots"><figcaption><b>Roots</b></figcaption></figure><figure><img src="factorial.png" loading="lazy" alt="Factorial"><figcaption><b>Factorial</b></figcaption></figure><figure><img src="modulus.png" loading="lazy" alt="Modulus"><figcaption><b>Modulus</b></figcaption></figure><figure><img src="memory.png" loading="lazy" alt="Memory keys"><figcaption><b>Memory keys</b></figcaption></figure><figure><img src="radians.png" loading="lazy" alt="Deg and Rad modes"><figcaption><b>Deg and Rad modes</b></figcaption></figure></div></section>
+<section><h2>Help and instructions</h2><div class="grid"><figure><img src="help.png" loading="lazy" alt="Help page"><figcaption><b>Help page</b><br>Press Help for instructions, Back to return.</figcaption></figure><figure><img src="help-do.png" loading="lazy" alt="Help: how to use"><figcaption><b>Help: how to use</b></figcaption></figure><figure><img src="help-limits.png" loading="lazy" alt="Help: limits"><figcaption><b>Help: limits</b></figcaption></figure></div></section>
+<section><h2>Accuracy</h2><p>Results were compared with a public copy of the original page's script: 3,879 recorded key sequences and 142 edge cases give the same displays.</p></section>
+<section id="security"><h2>Security</h2><p>The app is not code-signed, so SmartScreen may warn you. If you trust your download source, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+<p>SHA-256: <code>e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11</code><br><a href="https://www.virustotal.com/gui/file/e1c86fa98e9c574b13405add169f8846ad79d99c83dedd358e57e481de560b11">VirusTotal report</a></p></section>
+<section id="build"><h2>Build it yourself</h2>
+<p>You need 64-bit Windows and <a href="https://www.python.org/downloads/">Python 3.9 or newer</a>. When installing Python, tick <b>Add python.exe to PATH</b>.</p>
+<ol>
+<li>Get the source: <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/archive/refs/heads/main.zip">download the ZIP</a> and extract it.</li>
+<li>Open the extracted folder (the one containing <code>build.bat</code>), type <code>cmd</code> in the File Explorer address bar and press Enter.</li>
+<li>Install the compiler. This step needs internet:<pre>python -m pip install ziglang</pre></li>
+<li>Build the app:<pre>build.bat</pre></li>
+<li>When you see <code>Built bin\GATE-Calculator.exe</code>, open the <code>bin</code> folder and double-click the file.</li>
+</ol>
+<p>If it says the calculator is still running, close it and run <code>build.bat</code> again.</p></section>
 </main>
-<footer>
-<p class="small">The original calculator design and help text belong to TCS. See <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/blob/main/CREDITS.md">full credits and licence notes</a>.</p>
-</footer>
-<script>
-const items={arithmetic:"Arithmetic",trigonometry:"Trigonometry","inverse-trig":"Inverse trig",hyperbolic:"Hyperbolic",logarithms:"Logarithms",powers:"Powers",exponent:"Exponent",roots:"Roots",factorial:"Factorial",modulus:"Modulus",memory:"Memory",radians:"Radians"};
-const keys=document.getElementById("keys"),shot=document.getElementById("shot");
-for(const [file,name] of Object.entries(items)){
-  const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed",file==="arithmetic");
-  b.onclick=()=>{shot.src=file+".png";shot.alt=name+" example";for(const o of keys.children)o.setAttribute("aria-pressed",o===b)};
-  keys.append(b);
-}
-const w=document.getElementById("widget");let start;
-w.ondragstart=()=>false;
-w.onpointerdown=e=>{w.setPointerCapture(e.pointerId);start=[e.clientX-w.offsetLeft,e.clientY-w.offsetTop]};
-w.onpointermove=e=>{if(!start)return;const p=w.parentElement;
-  const x=Math.max(0,Math.min(e.clientX-start[0],p.clientWidth-w.offsetWidth)),y=Math.max(0,Math.min(e.clientY-start[1],p.clientHeight-w.offsetHeight));
-  Object.assign(w.style,{left:x+"px",top:y+"px",right:"auto",bottom:"auto"})};
-w.onpointerup=w.onpointercancel=()=>start=null;
-</script>
-</body>
-</html>
+<footer><p>The original calculator design and help text belong to TCS. <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/blob/main/CREDITS.md">Credits and licence notes</a>.</p></footer><script>
+const root=document.documentElement,btn=document.getElementById("theme");
+const label=()=>{const d=root.dataset.theme=="dark";btn.textContent=d?"☀":"☾";btn.title=d?"Switch to light theme":"Switch to dark theme";btn.setAttribute("aria-label",btn.title)};
+btn.onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}label()};
+label();
+</script></body></html>
