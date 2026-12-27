@@ -97,6 +97,7 @@ static double nowMs() { return NSProcessInfo.processInfo.systemUptime * 1000; }
 }
 - (void)drawRect:(NSRect)dirty {
     Rc all{0, 0, c.width(), c.height()};
+    [[NSBezierPath bezierPathWithRoundedRect:NSMakeRect(0, 0, all.w, all.h) xRadius:5 yRadius:5] addClip];  // as on Windows
     if (c.mini) { [self blit:SKIN_MINI region:all x:0 y:0]; return; }
     [self blit:c.help ? SKIN_HELP : SKIN_MAIN region:all x:0 y:0];
     if (c.hover.part == Part::Help) [self blit:c.help ? SKIN_HELPHOVER : SKIN_HOVER region:R_HELP x:0 y:0];
@@ -135,6 +136,7 @@ static double nowMs() { return NSProcessInfo.processInfo.systemUptime * 1000; }
     [u setInteger:c.opacity[0] forKey:@"calc"];
     [u setInteger:c.opacity[1] forKey:@"widget"];
     [self redraw];
+    [w invalidateShadow];  // the shadow follows the shape and size
 }
 - (NSPoint)at:(NSEvent*)e { return [self convertPoint:e.locationInWindow fromView:nil]; }
 - (void)mouseMoved:(NSEvent*)e { NSPoint p = [self at:e]; c.move(p.x, p.y); [self redraw]; }
@@ -173,6 +175,8 @@ int main() {
                                                         backing:NSBackingStoreBuffered defer:NO];
         CalcView* v = [[CalcView alloc] initWithFrame:r];
         w.contentView = v;
+        w.opaque = NO;  // lets the clipped corners show what is behind
+        w.backgroundColor = NSColor.clearColor;
         [w center];
         [v apply];
         [w makeKeyAndOrderFront:nil];
