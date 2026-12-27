@@ -30,6 +30,10 @@ footer{margin-top:64px;background:#10294d;color:#dadce0;padding:32px 24px;font-s
 img[src="floating-widget.png"]{width:220px}
 .grid figure img{margin:auto 0}
 .grid img[src="floating-widget.png"]{margin:0}
+:is(.grid):has(figure){grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.grid figure{justify-content:flex-start}.grid figure img{margin:0 auto;max-width:min(100%,440px)}
+.grid img[src="floating-widget.png"]{margin:0}
+#notes .grid{grid-template-columns:1fr;max-width:860px;margin:auto}#notes img{max-width:100%}
 </style>
 <script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><nav><b>GATE Calculator</b><a href="#features">Features</a><a href="#calculations">Calculations</a><a href="#security">Security</a><a href="#build">Build</a><button id="theme" type="button"></button></nav>
 <header class="hero">
@@ -43,6 +47,11 @@ img[src="floating-widget.png"]{width:220px}
 <section><div class="show">
 <figure><figcaption><b>Calculator</b></figcaption><img src="calculator.png" width="693" height="492" alt="GATE Calculator window"></figure>
 <figure><figcaption><b>Floating widget</b></figcaption><img src="floating-widget.png" width="400" height="102" alt="Floating widget"></figure>
+</div></section>
+
+<section id="notes"><h2>Study with your PDF open</h2><p>Illustrations made from app screenshots on a sample aptitude page.</p><div class="grid">
+<figure><figcaption><b>Calculator over a PDF</b></figcaption><a href="pdf-calculator.png"><img src="pdf-calculator.png" width="1280" height="800" alt="Illustration: calculator over an aptitude practice PDF"></a></figure>
+<figure><figcaption><b>Floating widget over a PDF</b></figcaption><a href="pdf-widget.png"><img src="pdf-widget.png" width="1280" height="800" alt="Illustration: floating widget over an aptitude practice PDF"></a></figure>
 </div></section>
 
 <section id="features"><h2>Features</h2><div class="grid">
