@@ -17,7 +17,7 @@ static void text(NSString* s, float x, float y, float size, bool bold, unsigned 
     NSFont* f = [NSFont fontWithName:bold ? @"Arial-BoldMT" : @"ArialMT" size:size];
     [s drawAtPoint:NSMakePoint(x, y) withAttributes:@{NSFontAttributeName: f, NSForegroundColorAttributeName: rgb(c, a)}];
 }
-static NSString* wide(const wchar_t* s) {
+static NSString* toNSString(const wchar_t* s) {
     return [[NSString alloc] initWithBytes:s length:wcslen(s) * sizeof(wchar_t) encoding:NSUTF32LittleEndianStringEncoding];
 }
 static double nowMs() { return NSProcessInfo.processInfo.systemUptime * 1000; }
@@ -84,7 +84,7 @@ static double nowMs() { return NSProcessInfo.processInfo.systemUptime * 1000; }
     }
     float ox = R_HELPVIEW.x, ty = R_HELPVIEW.y - c.scroll + SWITCH_SPACE;
     for (const HelpLine& l : HELP_LINES) {
-        text(wide(l.text), ox + l.x, ty + l.y, l.size, l.bold, l.color);
+        text(toNSString(l.text), ox + l.x, ty + l.y, l.size, l.bold, l.color);
         if (l.underline) fill(ox + l.x, ty + l.y + l.h - 2, l.w, 1, l.color);
     }
     for (const Bullet& b : HELP_BULLETS) fill(ox + b.x - 2.5f, ty + b.y - 2.5f, 5, 5, 0, 2.5f);
