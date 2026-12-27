@@ -1,0 +1,21 @@
+#!/bin/sh
+# Builds a universal (Apple silicon + Intel) app into bin/. Needs: xcode-select --install
+set -e
+cd "$(dirname "$0")/.."
+APP="bin/GATE Calculator.app/Contents"
+mkdir -p "$APP/MacOS"
+clang++ -std=c++17 -O2 -fobjc-arc -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 \
+  src/engine.cpp src/jsnum.cpp src/ui/controller.cpp mac/main.mm -framework Cocoa -o "$APP/MacOS/GATECalculator"
+cat > "$APP/Info.plist" << 'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>GATECalculator</string>
+<key>CFBundleIdentifier</key><string>io.github.mellow-007.gatecalculator</string>
+<key>CFBundleName</key><string>GATE Calculator</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>
+PLIST
+codesign --force --sign - "bin/GATE Calculator.app"
+cd bin && ditto -c -k --keepParent "GATE Calculator.app" GATE-Calculator-mac.zip
+echo "Built bin/GATE-Calculator-mac.zip"
