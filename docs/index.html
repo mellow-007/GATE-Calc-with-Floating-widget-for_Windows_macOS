@@ -25,7 +25,7 @@ footer{margin-top:64px;background:#10294d;color:#dadce0;padding:32px 24px;font-s
 :root[data-theme="dark"] footer{background:#151b27}
 .show{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px}
 .show figure{justify-content:flex-start;align-items:flex-start;max-width:100%}
-.show figure:first-child{width:602px}.show figure:last-child{width:262px}
+.show figure:first-child{width:660px}.show figure:last-child{width:262px}
 .show img,img[src="floating-widget.png"]{margin:0}
 img[src="floating-widget.png"]{width:220px}
 .grid figure img{margin:auto 0}
@@ -39,13 +39,14 @@ img[src="floating-widget.png"]{width:220px}
 <header class="hero">
 <h1>GATE Calculator for Windows and Mac</h1>
 <p><b>Fully offline. Truly native.<br>No browser needed.</b></p>
-<p>The latest 2026 build of a scientific calculator for GATE practice, built fully in C++ for native experience. A native app that opens straight on your desktop: no internet, no installation, no browser required.</p>
-<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Download for Windows</a><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip">Download for Mac</a><a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
+<p><b>New: the 2027 design</b>, matching the wider calculator in the GATE 2027 mock test. A native app for GATE practice: no internet, no installation, no browser required.</p>
+<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027.exe">Windows (2027)</a><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027-mac.zip">Mac (2027)</a></p>
+<p>Classic design: <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Windows</a> · <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip">Mac</a> · <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
 <p><a href="#mac">Mac users: read what is and isn’t tested</a></p>
 </header>
 <main class="wrap">
 <section><div class="show">
-<figure><figcaption><b>Calculator</b></figcaption><img src="calculator.png" width="693" height="492" alt="GATE Calculator window"></figure>
+<figure><figcaption><b>Calculator</b></figcaption><img src="calculator.png" width="758" height="489" alt="GATE Calculator window"></figure>
 <figure><figcaption><b>Floating widget</b></figcaption><img src="floating-widget.png" width="400" height="102" alt="Floating widget"></figure>
 </div></section>
 
@@ -81,7 +82,7 @@ img[src="floating-widget.png"]{width:220px}
 <li>Open the extracted folder (the one containing <code>build.bat</code>), type <code>cmd</code> in the File Explorer address bar and press Enter.</li>
 <li>Install the compiler. This step needs internet:<pre>python -m pip install ziglang</pre></li>
 <li>Build the app:<pre>build.bat</pre></li>
-<li>When you see <code>Built bin\GATE-Calculator.exe</code>, open the <code>bin</code> folder and double-click the file.</li>
+<li>When you see <code>Built bin\GATE-Calculator.exe and bin\GATE-Calculator-2027.exe</code>, open the <code>bin</code> folder and double-click the one you want.</li>
 </ol>
 <p>If it says the calculator is still running, close it and run <code>build.bat</code> again.</p>
 <h3>Mac</h3>

@@ -10,7 +10,9 @@ python -m ziglang rc /fo bin\app.res src\ui\app.rc
 if errorlevel 1 goto failed
 python -m ziglang c++ -target x86_64-windows-gnu -std=c++17 -O2 -s -DUNICODE -D_UNICODE src\engine.cpp src\jsnum.cpp src\ui\controller.cpp src\ui\settings.cpp src\ui\main.cpp src\ui\render.cpp bin\app.res -o bin\GATE-Calculator.exe -municode -Wl,--subsystem,windows -ld2d1 -ldwrite -lwindowscodecs -lole32 -lshell32 -lgdi32 -luuid
 if errorlevel 1 goto failed
-echo Built bin\GATE-Calculator.exe
+python -m ziglang c++ -target x86_64-windows-gnu -std=c++17 -O2 -s -DLAYOUT_2027 -DUNICODE -D_UNICODE src\engine.cpp src\jsnum.cpp src\ui\controller.cpp src\ui\settings.cpp src\ui\main.cpp src\ui\render.cpp bin\app.res -o bin\GATE-Calculator-2027.exe -municode -Wl,--subsystem,windows -ld2d1 -ldwrite -lwindowscodecs -lole32 -lshell32 -lgdi32 -luuid
+if errorlevel 1 goto failed
+echo Built bin\GATE-Calculator.exe and bin\GATE-Calculator-2027.exe
 exit /b 0
 :nozig
 echo Zig not found. Run:  pip install ziglang   then run build.bat again.

@@ -63,7 +63,7 @@ int main(int argc, char** argv) {
     CHECK(click(c, c.minRect()) == Action::Resize && !c.mini && c.engine.entry() == "7");
 
     // Help page: keys are inactive, the switch works, scrolling is limited.
-    CHECK(click(c, R_HELP) == Action::Resize && c.help && c.height() == 334);
+    CHECK(click(c, R_HELP) == Action::Resize && c.help && c.height() == 334 + DY);
     click(c, keys["8"]);
     CHECK(c.engine.entry() == "7");
     CHECK(click(c, R_SWITCH) == Action::OnTop && c.onTop);

@@ -1,8 +1,16 @@
 #include "render.h"
 #include <cmath>
 #include <string>
+#ifdef LAYOUT_2027
+#include "help_gen_2027.h"
+#else
 #include "help_gen.h"
+#endif
+#ifdef LAYOUT_2027
+#include "skin_gen_2027.h"
+#else
 #include "skin_gen.h"
+#endif
 
 namespace {
 D2D1_RECT_F rf(float x, float y, float w, float h) { return D2D1::RectF(x, y, x + w, y + h); }
@@ -64,7 +72,7 @@ void drawDisplays(Painter& p, const UiState& s) {
         if (!value) continue;
         const std::wstring w(value->begin(), value->end());  // engine output is ASCII
         p.rt->PushAxisAlignedClip(rf(b.r.x + 1, b.r.y + 1, b.r.w - 2, b.r.h - 4), D2D1_ANTIALIAS_MODE_ALIASED);
-        p.text(w.c_str(), w.size(), rf(b.r.x + b.r.w - 6 - 4000, b.r.y + 2, 4000, b.r.h), 20, false, 0x000000,
+        p.text(w.c_str(), w.size(), rf(b.r.x + b.r.w - 6 - 4000, b.r.y + (30 - DISPLAY_TEXT * 1.4f) / 2, 4000, b.r.h), DISPLAY_TEXT, false, 0x000000,
                DWRITE_TEXT_ALIGNMENT_TRAILING);
         p.rt->PopAxisAlignedClip();
     }
@@ -91,21 +99,21 @@ void drawHelp(Painter& p, const UiState& s) {
     const float sy = R_SWITCH.y - c.scroll;
     p.fill(rf(R_SWITCH.x, sy, R_SWITCH.w, R_SWITCH.h), 0xaaaaaa, 4);
     p.fill(rf(R_SWITCH.x + 1, sy + 1, R_SWITCH.w - 2, R_SWITCH.h - 2), 0xf1f1f1, 3);
-    p.text(L"Always on top", 13, rf(R_SWITCH.x + 11, sy + 8, 200, 20), 13, true, 0x000000,
+    p.text(L"Always on top", 13, rf(R_SWITCH.x + 11, sy + 8, 200, 20), 12, true, 0x000000,
            DWRITE_TEXT_ALIGNMENT_LEADING);
-    p.fill(rf(R_SWITCH.x + 368, sy + 7, 36, 18), c.onTop ? 0x2ecc71 : 0x999999, 9);
+    p.fill(rf(R_SWITCH.x + 368 + DX, sy + 7, 36, 18), c.onTop ? 0x2ecc71 : 0x999999, 9);
     p.colour(0xffffff);
-    p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(R_SWITCH.x + (c.onTop ? 395.0f : 377.0f), sy + 16), 7, 7), p.brush);
+    p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(R_SWITCH.x + (c.onTop ? 395.0f + DX : 377.0f + DX), sy + 16), 7, 7), p.brush);
 
     // Opacity box: on/off switch and one slider each for the calculator and the widget.
     const float by = R_OPACITY.y - c.scroll;
     p.fill(rf(R_OPACITY.x, by, R_OPACITY.w, 94), 0xaaaaaa, 4);
     p.fill(rf(R_OPACITY.x + 1, by + 1, R_OPACITY.w - 2, 92), 0xf1f1f1, 3);
-    p.text(L"Adjust opacity", 14, rf(R_OPACITY.x + 11, by + 8, 200, 20), 13, true, 0x000000,
+    p.text(L"Adjust opacity", 14, rf(R_OPACITY.x + 11, by + 8, 200, 20), 12, true, 0x000000,
            DWRITE_TEXT_ALIGNMENT_LEADING);
-    p.fill(rf(R_OPACITY.x + 368, by + 7, 36, 18), c.opacityOn ? 0x2ecc71 : 0x999999, 9);
+    p.fill(rf(R_OPACITY.x + 368 + DX, by + 7, 36, 18), c.opacityOn ? 0x2ecc71 : 0x999999, 9);
     p.colour(0xffffff);
-    p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(R_OPACITY.x + (c.opacityOn ? 395.0f : 377.0f), by + 16), 7, 7), p.brush);
+    p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(R_OPACITY.x + (c.opacityOn ? 395.0f + DX : 377.0f + DX), by + 16), 7, 7), p.brush);
     const wchar_t* names[] = {L"Calculator", L"Widget"};
     for (int i = 0; i < 2; ++i) {
         const Rc& r = R_SLIDERS[i];
@@ -113,9 +121,9 @@ void drawHelp(Painter& p, const UiState& s) {
         const float done = r.w * (c.opacity[i] - MIN_OPACITY) / (100 - MIN_OPACITY);
         const unsigned ink = c.opacityOn ? 0x000000 : 0x999999;
         const std::wstring value = std::to_wstring(c.opacity[i]) + L"%";
-        p.text(names[i], wcslen(names[i]), rf(R_OPACITY.x + 11, mid - 8, 120, 20), 13, false, ink,
+        p.text(names[i], wcslen(names[i]), rf(R_OPACITY.x + 11, mid - 8, 120, 20), 12, false, ink,
                DWRITE_TEXT_ALIGNMENT_LEADING);
-        p.text(value.c_str(), value.size(), rf(r.x + r.w + 10, mid - 8, 40, 20), 13, false, ink,
+        p.text(value.c_str(), value.size(), rf(r.x + r.w + 10, mid - 8, 40, 20), 12, false, ink,
                DWRITE_TEXT_ALIGNMENT_LEADING);
         p.fill(rf(r.x, mid - 2, r.w, 4), 0xcccccc, 2);
         p.fill(rf(r.x, mid - 2, done, 4), c.opacityOn ? 0x4286f3 : 0xaaaaaa, 2);
@@ -125,21 +133,21 @@ void drawHelp(Painter& p, const UiState& s) {
 
     const float ty = oy + SWITCH_SPACE;
     for (const HelpLine& l : HELP_LINES) {
-        const float y = ty + l.y;
+        const float y = ty + l.y * HELP_GAP, x = ox + 10 + (l.x - 10) * HELP_FONT;
         if (y + l.h < R_HELPVIEW.y || y > R_HELPVIEW.y + R_HELPVIEW.h) continue;
-        p.text(l.text, wcslen(l.text), rf(ox + l.x, y - 0.5f, l.w + 60, l.h + 8), l.size, l.bold, l.color,
+        p.text(l.text, wcslen(l.text), rf(x, y - 0.5f, l.w + 60, l.h + 8), l.size * HELP_FONT, l.bold, l.color,
                DWRITE_TEXT_ALIGNMENT_LEADING);
-        if (l.underline) p.fill(rf(ox + l.x, y + l.h - 2, l.w, 1), l.color);
+        if (l.underline) p.fill(rf(x, y + l.h - 2, l.w * HELP_FONT, 1), l.color);
     }
     // Credits, in the blank space at the end of the original help text.
     const wchar_t* credits[] = {L"Original calculator design: TCS iON.",
                                 L"App icon: Calculator icons created by Icon Place - Flaticon."};
     for (int i = 0; i < 2; ++i)
-        p.text(credits[i], wcslen(credits[i]), rf(ox + 10, ty + 722 + 16.0f * i, HELP_VIEW_W - 20, 20), 11, false,
+        p.text(credits[i], wcslen(credits[i]), rf(ox + 10, ty + 722 * HELP_GAP + 16.0f * i, HELP_VIEW_W - 20, 20), 10, false,
                0x555555, DWRITE_TEXT_ALIGNMENT_LEADING);
     p.colour(0x000000);
     for (const Bullet& b : HELP_BULLETS)
-        p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(ox + b.x, ty + b.y), 2.5f, 2.5f), p.brush);
+        p.rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(ox + 10 + (b.x - 10) * HELP_FONT, ty + (b.y - 7) * HELP_GAP + 7), 2.5f, 2.5f), p.brush);
     p.rt->PopAxisAlignedClip();
 
     const Rc t = c.thumbRect();

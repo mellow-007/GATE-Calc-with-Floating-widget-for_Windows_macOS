@@ -117,7 +117,7 @@ static void paint(HWND h) {
         const double now = (double)GetTickCount64();
         const float alpha = g_app.memoryAlpha(now);
         g_rt->BeginDraw();
-        g_rt->Clear(D2D1::ColorF(0xdadada));
+        g_rt->Clear(D2D1::ColorF(0xaaaaaa));
         DrawCalculator(g_rt, g_dw, g_skin, UiState{&g_app, alpha});
         if (g_rt->EndDraw() == D2DERR_RECREATE_TARGET) { discard(); InvalidateRect(h, nullptr, FALSE); }
         if (g_app.fading(now)) SetTimer(h, 1, 15, nullptr);
@@ -231,7 +231,7 @@ static HRESULT shot(const wchar_t* path, float scale) {
     IWICStream* stream = nullptr;
     IWICBitmapEncoder* enc = nullptr;
     IWICBitmapFrameEncode* frame = nullptr;
-    HRESULT hr = g_wic->CreateBitmap((UINT)(480 * scale + .5f), (UINT)(400 * scale + .5f), GUID_WICPixelFormat32bppPBGRA, WICBitmapCacheOnDemand, &bmp);
+    HRESULT hr = g_wic->CreateBitmap((UINT)((PANEL_W + 17) * scale + .5f), (UINT)(400 * scale + .5f), GUID_WICPixelFormat32bppPBGRA, WICBitmapCacheOnDemand, &bmp);
     if (SUCCEEDED(hr)) hr = g_d2d->CreateWicBitmapRenderTarget(bmp, D2D1::RenderTargetProperties(
         D2D1_RENDER_TARGET_TYPE_DEFAULT, D2D1::PixelFormat(), 96 * scale, 96 * scale), &rt);
     if (SUCCEEDED(hr)) hr = skin.load(rt, g_wic);

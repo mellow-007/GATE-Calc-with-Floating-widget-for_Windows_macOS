@@ -1,0 +1,23 @@
+.calc_container{width:505px}
+#helptopDiv{height:35px;padding:9px 10px 0;font-size:12px;margin-bottom:5px}
+#keyPad_Help,#keyPad_Helpback{top:6px}
+.calc_min{top:22px}.calc_close{top:10px}
+#keyPad .keyPad_TextBox,#keyPad .keyPad_TextBox1,.keyPad_TextBox,.keyPad_TextBox1{width:484px;font-size:11px}
+#keyPad a{width:38.5px;margin-right:5.5px;font-size:10px}
+#keyPad a.last{margin-right:0}
+#keyPad #keyPad_btnBack,#keyPad #keyPad_btn0{width:82.5px!important}
+#keyPad #keyPad_btnClr,#keyPad #keyPad_btnAllClr,#keyPad #keyPad_btnInverseSign,#keyPad #keyPad_btnDot{width:38.5px!important}
+#keyPad #keyPad_btnEnter{width:38.5px;font-size:10px;right:9px}
+#keyPad .calc_arrows{font-size:18px!important}
+.degree_radian{width:80px;font-size:8px}
+input[type=radio]{margin-left:1px;margin-right:0}
+#mainContentArea{padding-right:0}
+input[type=radio][value=rad]{margin-left:2px}
+.degree_radian{margin-top:2px;margin-bottom:2px}
+#helptopDiv{padding-top:9px}
+#keyPad_Help,#keyPad_Helpback{top:7px}
+#keyPad #keyPad_btnSquare,#keyPad #keyPad_btnCube,#keyPad #keyPad_btnExp,#keyPad #keyPad_btnYpowX{font-size:10px}
+#keyPad a[id^="keyPad_M"]{position:relative;left:4px}
+#keyPad_Help,#keyPad_Helpback{top:4px}
+.calc_min{top:20px}.calc_close{top:8px}
+.degree_radian{margin-top:1px;margin-bottom:3px}

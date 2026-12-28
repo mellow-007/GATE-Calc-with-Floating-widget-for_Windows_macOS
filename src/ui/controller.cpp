@@ -1,6 +1,10 @@
 #include "controller.h"
 #include <algorithm>
+#ifdef LAYOUT_2027
+#include "help_gen_2027.h"
+#else
 #include "help_gen.h"
+#endif
 
 namespace {
 bool inside(const Rc& r, float x, float y) { return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; }
@@ -18,11 +22,11 @@ Rc Controller::minRect() const {
     return {R_MIN.x, R_CLOSE.y, R_CLOSE.w, R_CLOSE.h};     // the 3px bar gets a full-height hit area
 }
 Rc Controller::closeRect() const {
-    return mini ? Rc{171, R_CLOSE.y, R_CLOSE.w, R_CLOSE.h} : R_CLOSE;
+    return mini ? Rc{171, 13, R_CLOSE.w, R_CLOSE.h} : R_CLOSE;
 }
-float Controller::maxScroll() const { return std::max(0.0f, HELP_TEXT_H + SWITCH_SPACE - HELP_VIEW_H); }
+float Controller::maxScroll() const { return std::max(0.0f, HELP_TEXT_H * HELP_GAP + SWITCH_SPACE - HELP_VIEW_H); }
 Rc Controller::thumbRect() const {
-    const float total = HELP_TEXT_H + SWITCH_SPACE;
+    const float total = HELP_TEXT_H * HELP_GAP + SWITCH_SPACE;
     const float h = std::max(30.0f, R_SCROLL.h * HELP_VIEW_H / total);
     return {R_SCROLL.x, R_SCROLL.y + (R_SCROLL.h - h) * (maxScroll() > 0 ? scroll / maxScroll() : 0), R_SCROLL.w, h};
 }

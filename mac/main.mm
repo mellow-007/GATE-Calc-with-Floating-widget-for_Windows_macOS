@@ -3,8 +3,16 @@
 #include <algorithm>
 #include <cwchar>
 #include "../src/ui/controller.h"
+#ifdef LAYOUT_2027
+#include "../src/ui/help_gen_2027.h"
+#else
 #include "../src/ui/help_gen.h"
+#endif
+#ifdef LAYOUT_2027
+#include "../src/ui/skin_gen_2027.h"
+#else
 #include "../src/ui/skin_gen.h"
+#endif
 
 static NSColor* rgb(unsigned c, CGFloat a = 1) {
     return [NSColor colorWithSRGBRed:(c >> 16 & 255) / 255.0 green:(c >> 8 & 255) / 255.0 blue:(c & 255) / 255.0 alpha:a];
@@ -67,29 +75,30 @@ static double nowMs() { return NSProcessInfo.processInfo.systemUptime * 1000; }
     NSRectClip(NSMakeRect(R_HELPVIEW.x, R_HELPVIEW.y, R_HELPVIEW.w, R_HELPVIEW.h));
     float sy = R_SWITCH.y - c.scroll, by = R_OPACITY.y - c.scroll;
     fill(R_SWITCH.x, sy, R_SWITCH.w, R_SWITCH.h, 0xf1f1f1, 4);
-    text(@"Always on top", R_SWITCH.x + 11, sy + 8, 13, true, 0);
+    text(@"Always on top", R_SWITCH.x + 11, sy + 8, 12, true, 0);
     [self toggle:c.onTop x:R_SWITCH.x y:sy + 7];
     fill(R_OPACITY.x, by, R_OPACITY.w, 94, 0xf1f1f1, 4);
-    text(@"Adjust opacity", R_OPACITY.x + 11, by + 8, 13, true, 0);
+    text(@"Adjust opacity", R_OPACITY.x + 11, by + 8, 12, true, 0);
     [self toggle:c.opacityOn x:R_OPACITY.x y:by + 7];
     for (int i = 0; i < 2; ++i) {
         Rc r = R_SLIDERS[i];
         float mid = r.y + r.h / 2 - c.scroll, done = r.w * (c.opacity[i] - MIN_OPACITY) / (100 - MIN_OPACITY);
         unsigned blue = c.opacityOn ? 0x4286f3 : 0xaaaaaa;
-        text(i ? @"Widget" : @"Calculator", R_OPACITY.x + 11, mid - 8, 13, false, 0);
-        text([NSString stringWithFormat:@"%d%%", c.opacity[i]], r.x + r.w + 10, mid - 8, 13, false, 0);
+        text(i ? @"Widget" : @"Calculator", R_OPACITY.x + 11, mid - 8, 12, false, 0);
+        text([NSString stringWithFormat:@"%d%%", c.opacity[i]], r.x + r.w + 10, mid - 8, 12, false, 0);
         fill(r.x, mid - 2, r.w, 4, 0xcccccc, 2);
         fill(r.x, mid - 2, done, 4, blue, 2);
         fill(r.x + done - 7, mid - 7, 14, 14, blue, 7);
     }
     float ox = R_HELPVIEW.x, ty = R_HELPVIEW.y - c.scroll + SWITCH_SPACE;
     for (const HelpLine& l : HELP_LINES) {
-        text(toNSString(l.text), ox + l.x, ty + l.y, l.size, l.bold, l.color);
-        if (l.underline) fill(ox + l.x, ty + l.y + l.h - 2, l.w, 1, l.color);
+        float x = ox + 10 + (l.x - 10) * HELP_FONT, y = ty + l.y * HELP_GAP;
+        text(toNSString(l.text), x, y, l.size * HELP_FONT, l.bold, l.color);
+        if (l.underline) fill(x, y + l.h - 2, l.w * HELP_FONT, 1, l.color);
     }
-    for (const Bullet& b : HELP_BULLETS) fill(ox + b.x - 2.5f, ty + b.y - 2.5f, 5, 5, 0, 2.5f);
-    text(@"Original calculator design: TCS iON.", ox + 10, ty + 722, 11, false, 0x555555);
-    text(@"App icon: Calculator icons created by Icon Place - Flaticon.", ox + 10, ty + 738, 11, false, 0x555555);
+    for (const Bullet& b : HELP_BULLETS) fill(ox + 10 + (b.x - 10) * HELP_FONT - 2.5f, ty + (b.y - 7) * HELP_GAP + 4.5f, 5, 5, 0, 2.5f);
+    text(@"Original calculator design: TCS iON.", ox + 10, ty + 722 * HELP_GAP, 10, false, 0x555555);
+    text(@"App icon: Calculator icons created by Icon Place - Flaticon.", ox + 10, ty + 722 * HELP_GAP + 16, 10, false, 0x555555);
     [NSGraphicsContext restoreGraphicsState];
     Rc t = c.thumbRect();
     fill(R_SCROLL.x, R_SCROLL.y, R_SCROLL.w, R_SCROLL.h, 0xcccccc, 4);
@@ -111,10 +120,10 @@ static double nowMs() { return NSProcessInfo.processInfo.systemUptime * 1000; }
                              : id == "keyPad_UserInput1" ? &c.engine.expression() : nullptr;
         if (!v) continue;
         NSString* s = @(v->c_str());
-        float w = [s sizeWithAttributes:@{NSFontAttributeName: [NSFont fontWithName:@"ArialMT" size:20]}].width;
+        float w = [s sizeWithAttributes:@{NSFontAttributeName: [NSFont fontWithName:@"ArialMT" size:DISPLAY_TEXT]}].width;
         [NSGraphicsContext saveGraphicsState];
         NSRectClip(NSMakeRect(b.r.x + 1, b.r.y + 1, b.r.w - 2, b.r.h - 4));
-        text(s, b.r.x + b.r.w - 6 - w, b.r.y + 2, 20, false, 0);
+        text(s, b.r.x + b.r.w - 6 - w, b.r.y + (30 - DISPLAY_TEXT * 1.4f) / 2, DISPLAY_TEXT, false, 0);
         [NSGraphicsContext restoreGraphicsState];
     }
     float a = c.memoryAlpha(nowMs());

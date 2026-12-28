@@ -9,8 +9,11 @@ You can also make the calculator and the widget see-through with separate **opac
 
 Input is by mouse only, to build the habit of using an on-screen calculator.
 
-### [⬇ Download GATE-Calculator.exe](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe)
-### [⬇ Download for Mac](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip)
+**New: the 2027 design**, matching the wider calculator in the GATE 2027 mock test. The classic design is still available.
+
+### [⬇ Windows, 2027 design](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027.exe)
+### [⬇ Mac, 2027 design](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027-mac.zip)
+Classic design: [Windows](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe) · [Mac](https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip)
 
 > **Notice for Mac users:** the Mac version is new and has not been fully tested.
 >
@@ -24,7 +27,7 @@ Input is by mouse only, to build the habit of using an on-screen calculator.
 <p align="center"><img src="docs/calculator.png" alt="GATE Calculator" width="600"></p>
 
 ## Run it on Windows
-1. Download `GATE-Calculator.exe` using the link at the top.
+1. Download `GATE-Calculator-2027.exe` (or the classic `GATE-Calculator.exe`) using the link at the top.
 2. Double-click it. There is nothing to install.
 
 For 64-bit Windows 10 or 11. The app is not code-signed, so SmartScreen may warn you the first time
@@ -33,7 +36,7 @@ For 64-bit Windows 10 or 11. The app is not code-signed, so SmartScreen may warn
 Use the mouse: the keyboard is disabled, as in the original. Press **C** before a new calculation.
 
 ## Run it on a Mac
-1. Download `GATE-Calculator-mac.zip` using the link at the top and unzip it.
+1. Download the Mac zip for the design you want using the link at the top and unzip it.
 2. Open **GATE Calculator**. You can move it to Applications first.
 3. The app is not notarised by Apple, so macOS may block it. open
    **System Settings → Privacy & Security** and click **Open Anyway**.
@@ -68,7 +71,7 @@ Open **Help** and turn on **Adjust opacity** to see your notes through the windo
 </table>
 
 The app remembers its position, the Always on top choice and the opacity settings in `%APPDATA%\GATECalculator`.
-To remove it, delete `GATE-Calculator.exe` and that folder. Full-screen exam or game windows can still cover it.
+To remove it, delete the `.exe` and that folder. Full-screen exam or game windows can still cover it.
 
 ## Build it yourself
 
@@ -79,7 +82,7 @@ With Python 3.9 or newer:
     pip install ziglang
     build.bat
 
-The program appears in `bin\`.
+Both versions appear in `bin\`.
 
 ### Mac
 Install Apple’s command line tools, then run this in the source folder:
@@ -87,7 +90,7 @@ Install Apple’s command line tools, then run this in the source folder:
     xcode-select --install
     sh mac/build.sh
 
-The app and its zip appear in `bin/`.
+Both apps and their zips appear in `bin/`.
 
 | Path | Contents |
 |---|---|
