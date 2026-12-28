@@ -27,6 +27,6 @@ cat > "$APP/Info.plist" << PLIST
 </dict></plist>
 PLIST
 codesign --force --sign - "bin/GATE Calculator$V.app"
-cd bin && ditto -c -k --keepParent "GATE Calculator$V.app" GATE-Calculator$V-mac.zip
+(cd bin && ditto -c -k --keepParent "GATE Calculator$V.app" GATE-Calculator$V-mac.zip)
 echo "Built bin/GATE-Calculator$V-mac.zip"
 done
