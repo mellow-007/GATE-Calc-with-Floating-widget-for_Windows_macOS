@@ -8,9 +8,8 @@
 | Maths routines (`src/llvm_math.h`) | [The LLVM Project](https://llvm.org) | Apache 2.0 with LLVM exceptions, see `src/llvm_math_LICENSE.txt`. Modified: many headers merged into one file |
 | Compiler used for the Windows build | [Zig](https://ziglang.org) | |
 
-This is an unofficial practice project. It is not made or endorsed by TCS.
+This is an unofficial practice project.
 
-No licence is offered for this repository. Its publisher claims no copyright in the TCS material:
+No licence is offered for this repository. Its publisher claims no copyright in the material:
 the design and help text, the data in `src/ui/*_gen.h`, the screenshots in `docs/`, and the engine
-(`src/engine.*`, `src/jsnum.*`), which is ported from the original JavaScript. Crediting the owners does
-not mean they have given permission.
+(`src/engine.*`, `src/jsnum.*`), which is ported from the original JavaScript. Crediting the owners.
