@@ -33,3 +33,9 @@ jobs:
       - name: Mouse, widget, Help, settings
         if: always()
         run: ./ui_tests tests/vectors.tsv
+
+      - name: Mouse, widget, Help, settings (2027 layout)
+        if: always()
+        run: |
+          clang++ -std=c++17 -O2 -ffp-contract=off -mmacosx-version-min=13.3 -DLAYOUT_2027 src/engine.cpp src/jsnum.cpp src/ui/controller.cpp src/ui/settings.cpp tests/ui_tests.cpp -o ui_tests_2027
+          ./ui_tests_2027 tests/vectors.tsv

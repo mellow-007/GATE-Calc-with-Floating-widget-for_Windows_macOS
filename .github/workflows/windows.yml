@@ -1,0 +1,50 @@
+name: Windows build and test
+
+on: [push, workflow_dispatch]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ziglang
+      - name: Build both versions
+        shell: cmd
+        run: build.bat
+      - name: Tests (engine, mouse, widget, Help, settings)
+        shell: bash
+        run: |
+          cp -R mac/tests tests
+          CXX="python -m ziglang c++ -target x86_64-windows-gnu -std=c++17 -O2"
+          $CXX src/engine.cpp src/jsnum.cpp tests/tests.cpp -o engine_tests.exe
+          ./engine_tests.exe tests/vectors.tsv
+          ./engine_tests.exe tests/edge_vectors.tsv
+          for DEF in "" -DLAYOUT_2027; do
+            $CXX $DEF src/engine.cpp src/jsnum.cpp src/ui/controller.cpp src/ui/settings.cpp tests/ui_tests.cpp -o ui_tests.exe
+            ./ui_tests.exe tests/vectors.tsv
+          done
+      - name: Screenshot every window state
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory shots | Out-Null
+          foreach ($v in "", "-2027") {
+            foreach ($mode in "main", "help", "mini", "rad") {
+              foreach ($scale in "1", "1.25") {
+                $png = "$PWD\shots\calc$v-$mode-$scale.png"
+                $p = Start-Process "bin\GATE-Calculator$v.exe" -ArgumentList "--shot", "`"$png`"", $mode, $scale -Wait -PassThru
+                if ($p.ExitCode -ne 0 -or !(Test-Path $png)) { throw "No screenshot: $v $mode $scale" }
+              }
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GATE-Calculator-windows
+          path: bin/GATE-Calculator*.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screenshots
+          path: shots
