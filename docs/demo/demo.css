@@ -1,0 +1,137 @@
+/* Interactive demo: simulated Windows 10 desktop + GATE Calculator window */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #0e1420; color: #e7edf7; font: 15px/1.55 "Segoe UI", Roboto, system-ui, sans-serif; }
+
+.demo-bar { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: #121b2b; border-bottom: 1px solid #24324a; font-size: 14px; }
+.demo-bar .back { color: #8ab4f8; text-decoration: none; font-weight: 600; }
+.demo-bar .back:hover { text-decoration: underline; }
+.demo-bar .dim { color: #9fb0c8; font-weight: 400; }
+.demo-bar .grow { flex: 1; }
+#reset-demo { font: 600 13px "Segoe UI", sans-serif; background: #1d2c45; color: #e7edf7; border: 1px solid #35496b; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+#reset-demo:hover { background: #274064; }
+
+.stage-wrap { width: 100%; overflow: hidden; background: #05090f; }
+.stage { position: relative; width: 1280px; height: 720px; overflow: hidden; transform-origin: 0 0; user-select: none; -webkit-user-select: none; font-family: "Segoe UI", Tahoma, Arial, sans-serif; cursor: default; }
+
+/* ---------- Windows 10 wallpaper ---------- */
+.wallpaper { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(155deg, #04173a 0%, #0a3c80 34%, #0d57b5 54%, #0a3570 76%, #03122c 100%); }
+/* Wallpaper layers: no blur filters (slow on weak GPUs). The gradient is already soft,
+   and each layer keeps its own cached texture. */
+.win-glow { position: absolute; left: 610px; top: 90px; width: 760px; height: 560px; background: radial-gradient(ellipse at 46% 46%, rgba(130, 205, 255, .5) 0%, rgba(46, 140, 240, .32) 26%, rgba(12, 80, 180, .13) 50%, transparent 70%); transform: rotate(-14deg) skewX(-8deg) translateZ(0); will-change: transform; }
+.win-logo { position: absolute; left: 690px; top: 150px; width: 300px; height: 300px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; transform: perspective(700px) rotateY(-26deg) rotateX(9deg) rotate(-7deg) translateZ(0); will-change: transform; }
+.win-logo i { display: block; background: linear-gradient(135deg, rgba(205, 236, 255, .95), rgba(74, 158, 255, .55) 55%, rgba(20, 100, 210, .35)); border-radius: 3px; box-shadow: 0 0 20px rgba(120, 200, 255, .7); }
+.win-logo i:nth-child(2) { transform: skewY(-5deg); }
+.win-logo i:nth-child(3) { transform: skewY(4deg); }
+
+/* ---------- Desktop icons ---------- */
+.desktop-icons { position: absolute; top: 8px; left: 8px; width: 104px; display: flex; flex-direction: column; gap: 8px; z-index: 1; }
+.dicon { width: 104px; padding: 6px 3px; text-align: center; color: #fff; border: 1px solid transparent; border-radius: 2px; cursor: default; outline: none; }
+.dicon:hover { background: rgba(255, 255, 255, .12); }
+.dicon.sel { background: rgba(110, 180, 255, .35); border-color: rgba(160, 205, 255, .65); }
+.dicon svg, .dicon-img { display: block; margin: 0 auto; pointer-events: none; }
+.dicon-img { width: 46px; height: 46px; }
+.dicon-lbl { margin-top: 3px; font-size: 11.5px; line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, .9); word-wrap: break-word; pointer-events: none; }
+
+/* ---------- Taskbar ---------- */
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #1c1c1c; display: flex; align-items: stretch; z-index: 20000; color: #fff; font-size: 12px; }
+/* Decorative taskbar parts (start logo, search box, Task View, pinned icons, tray): no hover, no pointer. */
+.tb-start { width: 48px; display: flex; align-items: center; justify-content: center; }
+.tb-search { width: 286px; margin: 4px 6px 4px 0; height: 32px; background: #fff; color: #5a5a5a; display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 12px; cursor: default; }
+.tb-taskview { width: 44px; display: flex; align-items: center; justify-content: center; }
+.tb-pinned { display: flex; align-items: stretch; }
+.tb-pin { width: 44px; display: flex; align-items: center; justify-content: center; position: relative; }
+.tb-apps { display: flex; align-items: stretch; flex: 1; overflow: hidden; }
+.tb-app { display: flex; align-items: center; gap: 8px; padding: 0 10px; height: 40px; cursor: pointer; position: relative; white-space: nowrap; }
+.tb-app:hover { background: #2b2b2b; }
+.tb-app.active { background: #333; }
+.tb-app.running::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: #76b9ed; }
+.tb-app svg { width: 20px; height: 20px; }
+.tb-app img { width: 20px; height: 20px; }
+.tb-app span { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.tb-app .tb-close { display: none; }
+.tray { display: flex; align-items: stretch; margin-left: auto; }
+.tray-ico { display: flex; align-items: center; padding: 0 7px; cursor: default; }
+.tray-lang { display: flex; align-items: center; padding: 0 8px; font-size: 12px; }
+.tray-clock { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 10px; font-size: 11px; line-height: 1.25; cursor: default; }
+.show-desktop { width: 7px; border-left: 1px solid #555; cursor: default; }
+
+/* ---------- Toast ---------- */
+.toast { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%) translateY(8px); background: rgba(20, 20, 20, .92); color: #fff; padding: 8px 16px; border-radius: 3px; font-size: 12px; opacity: 0; transition: opacity .18s, transform .18s; pointer-events: none; z-index: 10500; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Fake PDF window ---------- */
+.pdf-window { position: absolute; background: #cfd4da; box-shadow: 0 10px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .35); display: flex; flex-direction: column; overflow: hidden; border-radius: 2px; will-change: transform; contain: layout paint; }
+.pdf-titlebar { height: 32px; background: #323232; color: #fff; display: flex; align-items: center; gap: 8px; padding: 0 0 0 10px; font-size: 12px; cursor: move; flex: none; }
+.pdf-badge { background: #d93025; color: #fff; font: 700 9px "Segoe UI", sans-serif; padding: 2px 5px; border-radius: 2px; }
+.pdf-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-x { width: 42px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; }
+.pdf-x:hover { background: #e81123; }
+.pdf-min, .pdf-max, .pdf-rest { width: 40px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+.pdf-min:hover, .pdf-max:hover, .pdf-rest:hover { background: #4a4a4a; }
+.pdf-rest { display: none; }
+.pdf-window.maximized .pdf-max { display: none; }
+.pdf-window.maximized .pdf-rest { display: flex; }
+.pdf-window.maximized .pdf-titlebar { cursor: default; }
+.pdf-window.maximized .pdf-body { padding: 0; }
+.pdf-window.maximized .pdf-page { min-height: 100%; box-sizing: border-box; }
+.pdf-toolbar { height: 30px; background: #f4f5f7; border-bottom: 1px solid #d3d7dd; display: flex; align-items: center; gap: 16px; padding: 0 12px; font-size: 12px; color: #444; flex: none; }
+.pdf-hint { margin-left: auto; color: #7a4a00; background: #ffe9b8; border: 1px solid #f0c96a; border-radius: 3px; padding: 1px 8px; font-size: 11px; }
+.pdf-body { flex: 1; background: #e6e8ec; overflow: auto; padding: 18px 22px; }
+.pdf-page { background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .25); padding: 22px 26px; font-family: Georgia, "Times New Roman", serif; color: #1c1c1c; font-size: 13px; line-height: 1.55; }
+.pdf-page h1 { font-size: 18px; margin: 0 0 4px; font-family: "Segoe UI", Arial, sans-serif; }
+.pdf-page h2 { font-size: 14px; margin: 16px 0 6px; font-family: "Segoe UI", Arial, sans-serif; }
+.pdf-page .meta { color: #666; font-size: 11px; font-family: "Segoe UI", Arial, sans-serif; margin-bottom: 10px; }
+.pdf-page ol { margin: 0; padding-left: 20px; }
+.pdf-page li { margin-bottom: 10px; }
+.pdf-page .ans { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; color: #0b57a4; background: #eef5ff; border-left: 3px solid #4a90d9; padding: 4px 8px; margin-top: 4px; }
+
+/* ---------- Calculator window (positions mimic the native app, CSS px) ---------- */
+.calc-window { position: absolute; background: #aaaaaa; border-radius: 10px; overflow: hidden; will-change: transform; contain: layout paint; }
+.calc-window.dragging { will-change: transform; }
+.c-skin { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
+.c-hot { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+.c-rad { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+.c-disp { position: absolute; font-family: Arial, Helvetica, sans-serif; color: #000; white-space: nowrap; overflow: hidden; pointer-events: none; }
+.c-mem { position: absolute; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 20px; color: #000; pointer-events: none; opacity: 0; }
+
+/* Help page overlay */
+.c-help { position: absolute; display: none; overflow: hidden; pointer-events: none; font-family: Arial, Helvetica, sans-serif; color: #000; }
+.c-help > * { position: absolute; }
+.h-row, .h-box { background: #f1f1f1; border: 1px solid #aaaaaa; border-radius: 4px; }
+.h-lab { font-size: 12px; font-weight: 700; line-height: 16px; white-space: nowrap; }
+.h-tg { position: absolute; width: 36px; height: 18px; border-radius: 9px; background: #999999; }
+.h-tg.on { background: #2ecc71; }
+.h-tg i { position: absolute; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.h-sname, .h-sval { font-size: 12px; line-height: 16px; white-space: nowrap; }
+.h-sval { width: 40px; }
+.h-track { height: 4px; border-radius: 2px; background: #cccccc; }
+.h-fill { height: 4px; border-radius: 2px; }
+.h-knob { width: 14px; height: 14px; border-radius: 50%; }
+.hl { white-space: pre; height: 15px; line-height: 15px; }
+.hl.b { font-weight: 700; }
+.hu { height: 1px; }
+.h-bul { width: 5px; height: 5px; border-radius: 50%; background: #000; transform: translate(-2.5px, -2.5px); }
+.h-credit { font-size: 10px; line-height: 13px; color: #555555; white-space: nowrap; }
+
+/* Scroll bar */
+.c-scroll { position: absolute; display: none; background: #cccccc; border-radius: 4px; }
+.c-thumb { position: absolute; left: 0; width: 8px; border-radius: 4px; background: #999999; }
+
+/* ---------- Page tips under the stage ---------- */
+.tips { max-width: 1040px; margin: 26px auto 48px; padding: 0 20px; }
+.tips h2 { font-size: 20px; font-weight: 600; margin: 0 0 10px; }
+.tips ul { margin: 0; padding-left: 20px; }
+.tips li { margin-bottom: 7px; color: #c9d5e6; }
+.tips b { color: #fff; }
+.tips code { background: #1c2940; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+.tips .small { color: #8fa0b8; font-size: 12px; margin-top: 14px; }
+
+/* ---------- Embedded inside index.html (iframe) ---------- */
+html.embed .demo-bar, html.embed .tips { display: none; }
+html.embed body { background: #05090f; }
+
+@media (max-width: 700px) {
+  .demo-bar b .dim { display: none; }
+  .tips { font-size: 14px; }
+}

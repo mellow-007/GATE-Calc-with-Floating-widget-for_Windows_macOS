@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE Calculator — Interactive Demo (Windows 10)</title>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embed');</script>
+<meta name="description" content="Try the GATE Calculator in a simulated Windows 10 desktop: all keys, both designs, floating widget, Always on top, opacity and Help.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+<header class="demo-bar">
+  <a class="back" href="index.html">&#8592; GATE Calculator</a>
+  <b>Interactive demo <span class="dim">— simulated Windows 10 desktop</span></b>
+  <span class="grow"></span>
+  <button id="reset-demo" type="button" title="Clear saved settings and restart the demo">Reset demo</button>
+</header>
+
+<div class="stage-wrap" id="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="wallpaper"><div class="win-glow"></div><div class="win-logo"><i></i><i></i><i></i><i></i></div></div>
+
+    <div class="desktop-icons" id="desktop-icons">
+      <div class="dicon" data-open="classic" title="Open GATE Calculator (old design)">
+        <img class="dicon-img" src="demo/icon.png" width="46" height="46" alt="GATE Calculator icon" draggable="false">
+        <div class="dicon-lbl">GATE Calculator (Old design)</div>
+      </div>
+      <div class="dicon" data-open="2027" title="Open GATE Calculator (latest design)">
+        <img class="dicon-img" src="demo/icon.png" width="46" height="46" alt="GATE Calculator icon" draggable="false">
+        <div class="dicon-lbl">GATE Calculator (Latest design)</div>
+      </div>
+      <div class="dicon" data-open="pdf" title="Open a practice PDF to test Always on top and opacity">
+        <svg viewBox="0 0 48 48" width="46" height="46"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#c9c9c9"/><path d="M30 4l10 10H30z" fill="#e6e6e6"/><rect x="6" y="22" width="28" height="12" rx="2" fill="#d93025"/><text x="20" y="31.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">PDF</text><g stroke="#b9c3cf" stroke-width="2"><line x1="16" y1="40" x2="40" y2="40"/><line x1="16" y1="44" x2="34" y2="44"/></g></svg>
+        <div class="dicon-lbl">Aptitude_Practice.pdf</div>
+      </div>
+    </div>
+
+    <div class="taskbar">
+      <div class="tb-start">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="#fff"><path d="M2 4l9-1.2V11H2zM12 2.7L22 1.3V11H12zM2 12h9v8.2L2 19zM12 12h10v9.7L12 22z"/></svg>
+      </div>
+      <div class="tb-search"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#555" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="12.6" y1="12.6" x2="17" y2="17"/></svg><span>Type here to search</span></div>
+      <div class="tb-taskview" title="Task View"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="7" width="10" height="11" rx="1"/><rect x="11" y="4" width="10" height="13" rx="1"/></svg></div>
+      <div class="tb-pinned">
+        <div class="tb-pin" title="File Explorer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#f7c948"/><path d="M2 9h20v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#ffd966"/></svg></div>
+        <div class="tb-pin" title="Microsoft Store"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 8h16l-1 12H5z" fill="#4aa3f0"/><path d="M8 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="#cfe8ff" stroke-width="1.6"/></svg></div>
+        <div class="tb-pin" title="Mail"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="5" width="20" height="14" rx="1" fill="#2b7bd6"/><path d="M2 6l10 7L22 6" fill="none" stroke="#cfe4ff" stroke-width="1.8"/></svg></div>
+      </div>
+      <div class="tb-apps" id="tb-apps"></div>
+      <div class="tray">
+        <span class="tray-ico" title="Hidden icons">&#8963;</span>
+        <span class="tray-ico" title="Network"><svg viewBox="0 0 20 20" width="15" height="15" fill="#fff"><path d="M2 14h3v4H2zM7 11h3v7H7zM12 8h3v10h-3zM17 5h1.6v13H17z" opacity=".35"/><path d="M3 13.5L10 7l7 6.5" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span>
+        <span class="tray-ico" title="Volume"><svg viewBox="0 0 20 20" width="15" height="15" fill="#fff"><path d="M3 8h3l4-3.5v11L6 12H3z"/><path d="M12.5 7a4.5 4.5 0 0 1 0 6M14.7 5a7.5 7.5 0 0 1 0 10" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span>
+        <span class="tray-lang">ENG</span>
+        <div class="tray-clock" id="tray-clock" title="Clock"><div id="clock-time">4:00 PM</div><div id="clock-date">12/29/2026</div></div>
+        <span class="tray-ico" title="Notifications"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#fff" stroke-width="1.5"><path d="M3 10h3l4 4H6z" fill="#fff" stroke="none"/><path d="M2 15h16" stroke-width="1.8"/></svg></span>
+        <div class="show-desktop" title="Show desktop"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<section class="tips">
+  <h2>Try it (everything works like the Windows app)</h2>
+  <ul>
+    <li><b>Open the calculator:</b> double-click a desktop icon. Two designs are there: old design and latest design. Both can be open at the same time.</li>
+    <li><b>All keys work:</b> arithmetic, brackets, powers, roots, factorial, logarithms, trig, inverse, hyperbolic, modulus, memory (MC, MR, MS, M+, M−) and Deg / Rad. Press <b>C</b> to start a new calculation.</li>
+    <li><b>Mouse only:</b> the keyboard is disabled, exactly like the real app.</li>
+    <li><b>Floating widget:</b> press the <b>—</b> button. The calculator shrinks to a small bar. Drag it anywhere by the bar. Press the maximise button to return with your calculation still there. <b>X</b> closes the app.</li>
+    <li><b>Help and settings:</b> press <b>Help</b>. <b>Always on top</b> is on at the start. The PDF opens at the start. Drag the calculator over it. Turn on <b>Adjust opacity</b> and drag the Calculator and Widget sliders (30%–100%). Scroll the Help text with the mouse wheel or the scroll bar. Press <b>Back</b> to return.</li>
+    <li><b>PDF window:</b> drag it by the title bar. Press its maximise button (or double-click the title bar) to fill the desktop, and press it again to restore. Press <b>—</b> to minimize it; click its taskbar button to bring it back. <b>X</b> closes it.</li>
+    <li><b>Remembered settings:</b> close the calculator and open it again. Its position, Always on top and opacity values are saved, like <code>%APPDATA%\GATECalculator\settings.ini</code> on Windows. <b>Reset demo</b> clears them.</li>
+    <li><b>Drag the window</b> by its blue title bar. Click a window to bring it to the front.</li>
+  </ul>
+  <p class="small">The calculator runs the same calculation engine as the app, ported to JavaScript. Results match the recorded test sequences, except that some very long results can differ in the last digit, depending on your browser's math library.</p>
+</section>
+
+<script src="demo/data.js"></script>
+<script src="demo/engine.js"></script>
+<script src="demo/app.js"></script>
+</body>
+</html>

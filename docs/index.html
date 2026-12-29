@@ -1,8 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GATE Calculator for Windows and Mac</title>
 <meta name="description" content="A fully offline native Windows and Mac scientific calculator for GATE practice with a floating widget. No browser needed.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
+.demo-sec{margin:28px auto 0;padding:0 24px;max-width:1328px}
+.demo-frame{background:#05090f;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,70,.25);width:fit-content;max-width:100%;margin:0 auto}
+.demo-frame iframe{display:block;width:1280px;max-width:100%;aspect-ratio:16/9;height:auto;border:0;background:#05090f}
+.demo-cap{color:var(--mute);font-size:clamp(.7rem,1.05vw,.9rem);margin:10px 0 0;max-width:none;white-space:nowrap}
+.hero .one-line{max-width:none;white-space:nowrap}
+.hero .center-btn .btn{margin:0 0 8px}
+.btn svg.dl{vertical-align:-2px;margin-right:7px}
+@media(max-width:900px){.demo-cap,.hero .one-line{white-space:normal}}
 :root{color-scheme:light;--bg:#f1f6fe;--card:#fff;--code:#e4edfb;--btn:#fff;--ink:#202124;--mute:#5f6368;--line:#cbdcf5;--blue:#0b57c2;--wash:#dbe8fd}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);align-items:center;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 24px}
@@ -35,24 +44,29 @@ img[src="floating-widget.png"]{width:220px}
 .grid img[src="floating-widget.png"]{margin:0}
 #notes .grid{grid-template-columns:1fr;max-width:860px;margin:auto}#notes img{max-width:100%}
 </style>
-<script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><nav><b>GATE Calculator</b><a href="#features">Features</a><a href="#calculations">Calculations</a><a href="#build">Build</a><button id="theme" type="button"></button></nav>
+<script>try{if(localStorage.getItem("theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script></head><body><nav><b>GATE Calculator</b><a href="#demo">Try the demo</a><a href="#features">Features</a><a href="#calculations">Calculations</a><a href="#build">Build</a><button id="theme" type="button"></button></nav>
 <header class="hero">
 <h1>GATE Calculator for Windows and Mac</h1>
 <p><b>Fully offline. Truly native.<br>No browser needed.</b></p>
-<p><b>New: the 2027 design</b>, matching the wider calculator in the GATE 2027 mock test. A native app for GATE practice: no internet, no installation, no browser required.</p>
-<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027.exe">Windows (2027)</a><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027-mac.zip">Mac (2027)</a></p>
-<p>Classic design: <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Windows</a> · <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip">Mac</a> · <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
+<p><b>New: the latest design</b>, matching the wider calculator in the Latest GATE practice mock test. A native app for GATE practice: no internet, no installation, no browser required.</p>
+<p class="center-btn"><a class="btn" href="#demo">Try the interactive demo</a></p>
+<p><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027.exe"><svg class="dl" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5L11.5 7M3 14h10"/></svg>Windows (latest design)</a><a class="btn" href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-2027-mac.zip"><svg class="dl" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5L11.5 7M3 14h10"/></svg>Mac (latest design)</a></p>
+<p>Old design: <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator.exe">Windows</a> · <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE/raw/main/GATE-Calculator-mac.zip">Mac</a> · <a href="https://github.com/mellow-007/GATE-calculator-with-Floating-widget_.EXE">View source</a></p>
 <p><a href="#mac">Mac users: read what is and isn’t tested</a></p>
 </header>
+<section id="demo" class="demo-sec">
+<div class="demo-frame"><iframe id="demo-frame" src="demo.html?embed=1" title="Interactive demo: GATE Calculator on a simulated Windows 10 desktop" allowfullscreen></iframe></div>
+<p class="demo-cap">Simulated Windows 10 desktop. Every feature works: both designs, the floating widget, Always on top, opacity, Help and saved settings. Use the mouse, as in the real app.</p>
+</section>
 <main class="wrap">
 <section><div class="show">
-<figure><figcaption><b>Calculator</b></figcaption><img src="calculator.png" width="758" height="489" alt="GATE Calculator window"></figure>
-<figure><figcaption><b>Floating widget</b></figcaption><img src="floating-widget.png" width="400" height="102" alt="Floating widget"></figure>
+<figure><figcaption><b>Calculator</b></figcaption><img src="calculator.png" width="758" height="489" loading="lazy" alt="GATE Calculator window"></figure>
+<figure><figcaption><b>Floating widget</b></figcaption><img src="floating-widget.png" width="400" height="102" loading="lazy" alt="Floating widget"></figure>
 </div></section>
 
 <section id="notes"><h2>Study with your PDF open</h2><p>Illustrations made from app screenshots on a sample aptitude page.</p><div class="grid">
-<figure><figcaption><b>Calculator over a PDF</b></figcaption><a href="pdf-calculator.png"><img src="pdf-calculator.png" width="1280" height="800" alt="Illustration: calculator over an aptitude practice PDF"></a></figure>
-<figure><figcaption><b>Floating widget over a PDF</b></figcaption><a href="pdf-widget.png"><img src="pdf-widget.png" width="1280" height="800" alt="Illustration: floating widget over an aptitude practice PDF"></a></figure>
+<figure><figcaption><b>Calculator over a PDF</b></figcaption><a href="pdf-calculator.png"><img src="pdf-calculator.png" width="1280" height="800" loading="lazy" alt="Illustration: calculator over an aptitude practice PDF"></a></figure>
+<figure><figcaption><b>Floating widget over a PDF</b></figcaption><a href="pdf-widget.png"><img src="pdf-widget.png" width="1280" height="800" loading="lazy" alt="Illustration: floating widget over an aptitude practice PDF"></a></figure>
 </div></section>
 
 <section id="features"><h2>Features</h2><div class="grid">
@@ -99,4 +113,11 @@ const root=document.documentElement,btn=document.getElementById("theme");
 const label=()=>{const d=root.dataset.theme=="dark";btn.textContent=d?"☀":"☾";btn.title=d?"Switch to light theme":"Switch to dark theme";btn.setAttribute("aria-label",btn.title)};
 btn.onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}label()};
 label();
+const demoFrame=document.getElementById("demo-frame");
+window.addEventListener("message",e=>{if(e.data&&e.data.type==="gateDemoHeight"&&Number.isFinite(e.data.height)){demoFrame.style.height=e.data.height+"px";demoFrame.style.aspectRatio="auto";if(Number.isFinite(e.data.width))demoFrame.style.width=e.data.width+"px";}});
+const demoSec=document.getElementById("demo");
+const demoFit=()=>{const availW=Math.max(320,Math.min(window.innerWidth,1328)-48);try{demoFrame.contentWindow.postMessage({type:"gateDemoFit",availW,availH:Math.max(220,window.innerHeight-120)},"*")}catch(e){}};
+demoFrame.addEventListener("load",demoFit);
+window.addEventListener("resize",demoFit);
+demoFit();
 </script></body></html>
